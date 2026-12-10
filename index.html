@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MiniFacebook</title>
+    <link rel="stylesheet" href="CSS/global.css">
+    <link rel="stylesheet" href="CSS/style.css">
+
 </head>
 
 <body>
@@ -13,15 +16,21 @@
             <h1>MiniFacebook</h1>
         </div>
         <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="messages.html">Messages</a></li>
-                <li><a href="people.html">People</a></li>
+            <ul id="menu">
+                <li class="menu-option selected"><a href="index.html">Home</a></li>
+                <li class="menu-option"><a href="messages.html">Messages</a></li>
+                <li class="menu-option"><a href="people.html">People</a></li>
             </ul>
         </nav>
-        <div>
-
+        
+        <div id="user-img-container">
+            <img src="" alt="">
         </div>
+
+        <ul id="user-actions-menu">
+            <li><a href="">My profile</a></li>
+            <li><a href="">Log out</a></li>
+        </ul>
     </header>
     <main>
 

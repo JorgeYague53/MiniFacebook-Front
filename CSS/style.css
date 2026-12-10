@@ -1,0 +1,62 @@
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 2.5rem;
+    border-bottom: solid var(--border-width) var(--color-green-dark);
+}
+
+#menu {
+    display: flex;
+    gap: 3rem;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-option {
+    padding: 0.25rem 0.5rem;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.menu-option:hover {
+    background-color: var(--color-green-dark);
+}
+
+.menu-option:hover a {
+    color: var(--color-bg-light);
+}
+
+.selected {
+    background-color: var(--color-pink-medium);
+}
+.selected a {
+    color: var(--color-bg-light);
+}
+
+#user-img-container {
+    width: 3.125rem;
+    aspect-ratio: 1/1;
+    border-radius: 100%;
+    border: solid var(--border-width) var(--color-green-dark);
+}
+
+#user-img-container {
+    /* poner el mismo ancho que el logo para que el nav este centrado. hacerlos con rem */
+    /* width: ; */
+    position: relative;
+}
+
+#user-actions-menu {
+    position: absolute;
+    right: 0;
+    top: 50%;
+}
