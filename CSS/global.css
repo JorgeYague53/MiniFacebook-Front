@@ -54,12 +54,20 @@
     --border-width: 2px;
 
     --border-radius-soft: 2px;
+    --border-radius-medium: 4px;
     --border-radius-100: 100%;
 
 
     /* Shadows */
     --shadow-hard-pink: 0 5px 0 0 var(--color-pink-dark);
     --shadow-hard-green: 0 5px 0 0 var(--color-green-dark);
+    --shadow-none: none;
+
+
+    /* Transitions */
+    --transition-fast: 100ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 400ms ease;
 
 }
 
