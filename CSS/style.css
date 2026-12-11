@@ -2,61 +2,72 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75rem 2.5rem;
+    padding: var(--spacing-xl) var(--spacing-7xl);
     border-bottom: solid var(--border-width) var(--color-green-dark);
+}
+
+#logo-container h1 {
+    font-size: var(--font-size-4xl);
 }
 
 #menu {
     display: flex;
-    gap: 3rem;
+    gap: var(--spacing-7xl);
 }
 
-a {
-    text-decoration: none;
-}
-
-ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.menu-option {
-    padding: 0.25rem 0.5rem;
-    text-align: center;
-    border-radius: 4px;
-}
-
-.menu-option:hover {
-    background-color: var(--color-green-dark);
-}
-
-.menu-option:hover a {
-    color: var(--color-bg-light);
-}
-
-.selected {
-    background-color: var(--color-pink-medium);
-}
-.selected a {
-    color: var(--color-bg-light);
-}
-
-#user-img-container {
-    width: 3.125rem;
-    aspect-ratio: 1/1;
-    border-radius: 100%;
-    border: solid var(--border-width) var(--color-green-dark);
-}
-
-#user-img-container {
-    /* poner el mismo ancho que el logo para que el nav este centrado. hacerlos con rem */
-    /* width: ; */
+#user-menu-container {
     position: relative;
+    display: inline-block;
+    width: var(--spacing-8xl);
+}
+
+#user-img-container {
+    width: 48px;
+    height: 48px;
+}
+
+#user-img-container img {
+    display: block;
+    aspect-ratio: 1/1;
+    border-radius: var(--border-radius-full);
+    border: var(--border-width) solid var(--color-green-dark);
 }
 
 #user-actions-menu {
     position: absolute;
+    top: 150%;
     right: 0;
-    top: 50%;
+    z-index: 50;
+}
+
+.dropdown-menu {
+    width: max-content;
+    background-color: var(--color-bg-light);
+    border: var(--border-width) solid var(--color-green-dark);
+    border-radius: var(--border-radius-medium);
+    padding: var(--spacing-sm);
+    box-shadow: var(--shadow-soft-green);
+}
+
+.dropdown-menu-option {
+    padding-bottom: var(--spacing-sm);
+    border-bottom: var(--border-width) solid var(--color-green-dark);
+}
+
+.dropdown-menu-option a {
+    display: block;
+    padding: var(--spacing-md) var(--spacing-3xl);
+    border-radius: var(--border-radius-medium);
+}
+
+.dropdown-menu-option:last-child {
+    border-bottom: none;
+    padding-bottom: var(--spacing-none);
+    padding-top: var(--spacing-sm);
+
+}
+
+.dropdown-menu-option:hover a {
+    color: var(--color-green-medium);
+    background-color: var(--color-green-light);
 }

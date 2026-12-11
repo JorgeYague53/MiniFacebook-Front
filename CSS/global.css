@@ -3,8 +3,8 @@
 :root {
     /* Color palette */
     --color-bg-light: #fffbf5;
-    --color-green-light: #b5bfba;
-    --color-green-medium: #788c81;
+    --color-green-light: #DDE2D1;
+    --color-green-medium: #3F5B39;
     --color-green-dark: #353e39;
     --color-pink-light: #feeef3;
     --color-pink-medium: #ba5070;
@@ -54,9 +54,10 @@
 
     --border-radius-soft: 2px;
     --border-radius-medium: 4px;
-    --border-radius-100: 100%;
+    --border-radius-full: 100%;
 
     /* Shadows */
+    --shadow-soft-green: 0px 0px 4px 0 var(--color-green-dark);
     --shadow-hard-pink: 0 5px 0 0 var(--color-pink-dark);
     --shadow-hard-green: 0 5px 0 0 var(--color-green-dark);
     --shadow-none: none;
@@ -65,6 +66,8 @@
     --transition-fast: 100ms ease;
     --transition-normal: 250ms ease;
     --transition-slow: 400ms ease;
+
+
 }
 
 * {
@@ -77,6 +80,18 @@
 
 body {
     background-color: var(--color-bg-light);
+}
+
+
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 /* Qué unidad utilizar según el elemento
