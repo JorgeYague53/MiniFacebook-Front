@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
 
 :root {
+    /* Color palette */
     --color-bg-light: #fffbf5;
     --color-green-light: #B5BFBA;
     --color-green-medium: #788C81;
@@ -9,7 +10,57 @@
     --color-pink-medium: #BA5070;
     --color-pink-dark: #770C2C;
 
-    --border-width: 2px; 
+
+    /* Typography */
+    --font-primary: 'Pixelify Sans', sans-serif;
+
+    --font-size-xxs: 0.6875rem;  /* 11px */
+    --font-size-xs: 0.75rem;     /* 12px */
+    --font-size-sm: 0.875rem;    /* 14px */
+    --font-size-md: 1rem;        /* 16px */
+    --font-size-lg: 1.125rem;    /* 18px */
+    --font-size-xl: 1.25rem;     /* 20px */
+    --font-size-2xl: 1.5rem;     /* 24px */
+    --font-size-3xl: 2rem;       /* 32px */
+    --font-size-4xl: 2.5rem;     /* 40px */
+    --font-size-5xl: 3rem;       /* 48px */
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    
+    /* Spacing */
+    --spacing--2: -2px;      /* Para compensar el grosor del border */
+    --spacing-0: 0;
+    --spacing-1: 0.25rem;    /* 4px */
+    --spacing-2: 0.5rem;     /* 8px */
+    --spacing-3: 0.625rem;   /* 10px */
+    --spacing-4: 0.6875rem;  /* 11px */
+    --spacing-5: 0.75rem;    /* 12px */
+    --spacing-6: 1rem;       /* 16px */
+    --spacing-7: 1.25rem;    /* 20px */
+    --spacing-8: 1.5rem;     /* 24px */
+    --spacing-9: 2rem;       /* 32px */
+    --spacing-10: 2.5rem;    /* 40px */
+    --spacing-11: 2.75rem;   /* 44px */
+    --spacing-12: 3rem;      /* 48px */
+    --spacing-13: 4rem;      /* 64px */
+    --spacing-14: 5rem;      /* 80px */
+
+
+    /* Border */
+    --border-width: 2px;
+
+    --border-radius-soft: 2px;
+    --border-radius-100: 100%;
+
+
+    /* Shadows */
+    --shadow-hard-pink: 0 5px 0 0 var(--color-pink-dark);
+    --shadow-hard-green: 0 5px 0 0 var(--color-green-dark);
+
 }
 
 * {
@@ -22,27 +73,6 @@
 body {
     background-color: var(--color-bg-light);
 }
-
-
-
-/* REVISAR */
-/* 
-:root {
-    Spacing
-    --spacing-xs: 0.25rem;
-    --spacing-sm: 0.5rem;
-    --spacing-md: 1rem;
-    --spacing-lg: 1.5rem;
-    --spacing-xl: 2rem;
-    --spacing-2xl: 3rem;
-
-    Border radius
-    --radius-sm: 0.25rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 1rem;
-    
-    */ 
-
 
 /* Qué unidad utilizar según el elemento
 rem:  Tamaños de fuente, márgenes, paddings y gaps
