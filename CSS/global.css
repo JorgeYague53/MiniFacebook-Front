@@ -82,7 +82,10 @@ body {
     background-color: var(--color-bg-light);
 }
 
-
+main {
+    background-image: url("../images/grid-tile.svg");
+    opacity: 40%;
+}
 
 a {
     text-decoration: none;
