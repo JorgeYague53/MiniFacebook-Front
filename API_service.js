@@ -19,3 +19,15 @@ async function newUser (userData){
     return await doPost("/account/new", userData)
     
 }
+
+async function searchUser (users) {
+    return await doGet("/search", users)
+}
+
+async function logIn (loginInfo) {
+    return await doPost("/log-in", loginInfo)
+}
+
+async function searchFollowers (followers) {
+    return await doPost("/followers", followers)
+}
