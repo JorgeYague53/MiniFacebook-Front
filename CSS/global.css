@@ -3,8 +3,9 @@
 :root {
     /* Color palette */
     --color-bg-light: #fffbf5;
-    --color-green-light: #DDE2D1;
-    --color-green-medium: #3F5B39;
+    --color-green-light: #E0E5D6;
+    --color-green-semilight: #B5BFBA;
+    --color-green-medium: #536B5E;
     --color-green-dark: #353e39;
     --color-pink-light: #feeef3;
     --color-pink-medium: #ba5070;
@@ -76,15 +77,24 @@
     font-family: "Pixelify Sans", sans-serif;
     font-weight: var(--font-weight-regular);
     margin: 0;
+    box-sizing: border-box;
 }
 
 body {
     background-color: var(--color-bg-light);
 }
 
-main {
+#background-grid {
     background-image: url("../images/grid-tile.svg");
     opacity: 40%;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: -1;
+}
+
+main {
+    margin: 0 auto;
 }
 
 a {
