@@ -1,6 +1,14 @@
 
 function searchUsers (users) {
-array.forEach(element => {
-    
-});
+    array.forEach(element => {
+        
+    });
+}
+
+
+
+function signUp(input) {
+
+
+
 }

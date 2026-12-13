@@ -1,0 +1,23 @@
+{
+  "name": "minifacebook-front",
+  "version": "1.0.0",
+  "description": "Modulo frontend para proyecto de red social",
+  "homepage": "https://github.com/JorgeYague53/MiniFacebook-Front#readme",
+  "bugs": {
+    "url": "https://github.com/JorgeYague53/MiniFacebook-Front/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JorgeYague53/MiniFacebook-Front.git"
+  },
+  "license": "ISC",
+  "author": "Ales",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "test-app"
+  },
+  "dependencies": {
+    "fastify": "^5.12.9"
+  }
+}
