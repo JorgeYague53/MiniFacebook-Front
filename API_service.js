@@ -36,6 +36,10 @@ export async function createPostAPI(postInfo) {
     return await doPost("/posts/create", postInfo)
 }
 
-export async function getLatestPosts() {
+export async function getLatestPostsAPI() {
     return await doGet("/posts/latest")
+}
+
+export async function getUserByIdAPI(id) {
+    return await doGet(`/users/search-id/${id}`)
 }
