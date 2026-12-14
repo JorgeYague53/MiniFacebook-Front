@@ -33,7 +33,7 @@ function toggleUserOptions(id, styleClass) {
 async function createPost() {
     let newPost = {
         ownerId: localStorage.getItem("userId"),
-        postHour: Date.now(),
+        postDate: Date.now(),
         content: {
             imgUrl: "",
             text: getHTMLbyId("new-post-input").value,
