@@ -1,8 +1,72 @@
+import { createPostAPI } from "./API_service.js"
+import { getLatestPosts } from "./API_service.js"
 
-function searchUsers (users) {
+
+giveUserIconActions()
+addEventToPostBtn()
+
+function searchUsers(users) {
     array.forEach(element => {
-        
+
     });
+}
+
+function getHTMLbyId(id) {
+    return document.getElementById(id)
+}
+
+
+function giveUserIconActions() {
+    getHTMLbyId("logged-user-img").addEventListener("click", () => {
+        toggleUserOptions("user-actions-menu", "opened")
+    })
+}
+
+function addEventToPostBtn() {
+    getHTMLbyId("new-post-btn").addEventListener("click", createPost)
+}
+
+
+
+function toggleUserOptions(id, styleClass) {
+    getHTMLbyId(id).classList.toggle(styleClass)
+}
+
+async function createPost() {
+    let newPost = {
+        ownerId: localStorage.getItem("userId"),
+        postDate: Date.now(),
+        content: {
+            imgUrl: "",
+            text: getHTMLbyId("new-post-input").value,
+        }
+    }
+
+    await createPostAPI(newPost)
+}
+
+async function displayLatestPosts() {
+    let latestPostsList = await getLatestPosts()
+    latestPostsList.forEach(post => {
+        getHTMLbyId("posts-container").innerHTML += `
+        <div class="post">
+            <div class="user-info">
+                <div class="user-img-container">
+                    <img src="" alt="">
+                </div>
+                <div class="user-text">
+                    <p class="name">Name</p>
+                    <p class="username">@username</p>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic alias provident voluptatibus
+                    dicta nulla neque, nisi possimus minima blanditiis exercitationem architecto!
+                    Exercitationem molestias dolorem voluptatem reiciendis, ex voluptates iste ratione?</p>
+            </div>
+        </div>
+        `
+    })
 }
 
 
@@ -17,20 +81,13 @@ function signUp() {
             if (password !== confirmpassword) {
                 alert ("Las contraseñas no coinciden")
             } else {
-                fetch("http://localhost:8080/account/new", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
+                newUserAPI({
                         user: userName,
                         email: email,
                         password: password,
                         profilePhotoURL: imageUrl
                     })
-                })
             }
-
             
             console.log(userName + " " + email + " " + password + " " + confirmpassword);
 }
@@ -40,22 +97,9 @@ function login() {
     var email = document.getElementById('email').value;
     var password = document.getElementById('password').value;
 
-    fetch("http://localhost:8080/account/log-in", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            loginIdentifier: email,
-            password: password
-        })
-    }) .then(response => {
-        if (response.status == 204) {
-            //REDIRECCIONAR AL HOME
-        }
-        else if (response.status == 401) {
-            alert("El usuario o contrasña son incorrectos")
-        }
+    logInAPI({
+        loginIdentifier: email,
+        password: password
     })
 
 

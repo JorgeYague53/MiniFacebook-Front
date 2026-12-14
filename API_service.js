@@ -15,19 +15,27 @@ async function doPost (endpoint, body) {
     return await result.json()
 }
 
-async function newUser (userData){
+async function newUserAPI (userData){
     return await doPost("/account/new", userData)
     
 }
 
-async function searchUser (users) {
+async function searchUserAPI (users) {
     return await doGet("/search", users)
 }
 
-async function logIn (loginInfo) {
+async function logInAPI (loginInfo) {
     return await doPost("/log-in", loginInfo)
 }
 
-async function searchFollowers (followers) {
+async function searchFollowersAPI (followers) {
     return await doPost("/followers", followers)
+}
+
+export async function createPostAPI(postInfo) {
+    return await doPost("/posts/create", postInfo)
+}
+
+export async function getLatestPosts() {
+    return await doGet("/posts/latest")
 }
