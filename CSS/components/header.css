@@ -6,6 +6,10 @@ header {
     border-bottom: solid var(--border-width) var(--color-green-dark);
 }
 
+#logo-container {
+    width: 250px;
+}
+
 #logo-container h1 {
     font-size: var(--font-size-4xl);
 }
@@ -18,15 +22,20 @@ header {
 #user-menu-container {
     position: relative;
     display: inline-block;
-    width: var(--spacing-8xl);
 }
 
-#user-img-container {
-    width: 48px;
+#loged-user-img-container {
+    width: 250px;
+}
+
+ .user-img-container {
+    display: flex;
+    justify-content: end;
     height: 48px;
 }
 
-#user-img-container img {
+.user-img-container img {
+    height: 100%;
     display: block;
     aspect-ratio: 1/1;
     border-radius: var(--border-radius-full);
