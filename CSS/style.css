@@ -1,8 +1,6 @@
 
 
-header { 
-    background-color: var( --color-bg-light);
-}
+
 
 #home-page-container {
     margin: var(--spacing-7xl) auto 0 auto;
