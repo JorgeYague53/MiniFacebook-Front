@@ -8,15 +8,15 @@
     <link rel="stylesheet" href="CSS/components/buttons.css">
     <link rel="stylesheet" href="CSS/global.css">
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/components/header.css">
 
 
 </head>
 
 <body>
-    <header>
-        <!-- <a href="" class="button-primary-lg">Log out</a>
-        <a href="#" class="button-icon"><img src="images/icon-send.svg" alt=""></a> -->
-        <div id="logo-container-sign-up">
+    <header id="header-signup">
+       
+        <div id="logo-container">
             <h1>MiniFacebook</h1>
         </div>
     </header>
@@ -24,7 +24,7 @@
         <div id="sign-up-form">            
                 <p id="sign-up-form-header">Sign up on Mini Facebook</p>
                 <form id="sign-up-form-inputs">
-                    <label>Username
+                    <div><label>Username
                          <input type="text" id="username" value="Introduce your username" /> 
                     </label>
                     <label>Email 
@@ -38,9 +38,11 @@
                     </label>
                     <label for="image">Añadir imagen
                         <input type="file" id="image" />
-                    </label>
+                    </label>            
+                    </div>
+                  <a class="button-primary-lg">Sign up</a>  
                 </form>    
-                <button type="button">Sign up</button>                         
+                                       
                 <p>¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a></p> 
         </div>
 

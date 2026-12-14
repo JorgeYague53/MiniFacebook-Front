@@ -1,9 +1,14 @@
 import { createPostAPI } from "./API_service.js"
 import { getLatestPosts } from "./API_service.js"
+import { loginAPI } from "./API_service.js";
+import { newUserAPI } from "./API_service.js";
+
 
 
 giveUserIconActions()
 addEventToPostBtn()
+addEventToLoginButtom()
+
 
 function searchUsers(users) {
     array.forEach(element => {
@@ -93,14 +98,21 @@ function signUp() {
 }
 
 
-function login() {
-    var email = document.getElementById('email').value;
-    var password = document.getElementById('password').value;
-
-    logInAPI({
-        loginIdentifier: email,
-        password: password
+async function login() {
+   
+   let loginResult = await loginAPI({
+        loginIdentifier: getHTMLbyId ("loginIndentifierInput").value,
+        password: getHTMLbyId ("password-input").value
     })
 
+    if (loginResult.success) {
+        alert("Todo bien")
+    } else {
+        alert ("Todo mal")
+    }
 
+}
+
+function addEventToLoginButtom() {
+    getHTMLbyId("login-button").addEventListener("click", login)
 }
