@@ -57,6 +57,7 @@ header {
     border-radius: var(--border-radius-medium);
     padding: var(--spacing-sm);
     box-shadow: var(--shadow-soft-green);
+    display: none;
 }
 
 .dropdown-menu-option {
@@ -79,4 +80,8 @@ header {
 .dropdown-menu-option:hover a {
     color: var(--color-green-medium);
     background-color: var(--color-green-light);
+}
+
+.opened {
+    display: block;
 }
