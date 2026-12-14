@@ -5,6 +5,7 @@ header {
     padding: var(--spacing-xl) var(--spacing-7xl);
     border-bottom: solid var(--border-width) var(--color-green-dark);
     background-color: var(--color-bg-light);
+    flex-shrink: 0;
 }
 
 #logo-container {

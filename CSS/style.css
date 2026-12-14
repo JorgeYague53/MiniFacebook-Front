@@ -1,11 +1,15 @@
 /* MAIN */
 
 #home-page-container {
-    margin: var(--spacing-7xl) auto 0 auto;
+    margin: var(--spacing-7xl) auto;
     display: flex;
     flex-direction: column;
+    flex: 1;
     gap: var(--spacing-5xl);
-    max-width: 780px;
+    min-width: 780px;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 #new-post-section {
@@ -13,20 +17,17 @@
     gap: var(--spacing-6xl);
     align-items: end;
     justify-content: space-between;
-    min-height: 120px;
     padding: var(--spacing-lg);
     border: var(--border-width) solid var(--color-green-dark);
     border-radius: var(--border-radius-medium);
     box-shadow: var(--shadow-hard-green);
     background-color: var(--color-bg-light);
-   
 }
-
 
 #new-post-input {
     padding: var(--spacing-none);
     width: 100%;
-    min-height: 5lh;
+    min-height: 4lh;
     outline: none;
     border: none;
     background-color: var(--color-bg-light);
@@ -40,7 +41,6 @@
     background-color: var(--color-pink-light);
     box-shadow: var(--shadow-hard-pink);
 }
-
 
 #new-post-input::placeholder {
     color: var(--color-green-semilight);
@@ -56,17 +56,15 @@
   color: var(--color-pink-medium);
 }
 
-
-
-
 #new-post-btn {
     margin-bottom: 5px;
 }
 
 #posts-section {
-    max-height: 560px;
     display: flex;
     gap: var(--spacing-3xl);
+    flex: 1;
+    min-height: 0;
 }
 
 #posts-container {
@@ -76,44 +74,15 @@
     padding: var(--spacing-3xl);
     scrollbar-width: none;
     overflow-y: auto;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    box-sizing: border-box;
 }
 
-.posts-container::-webkit-scrollbar {
+#posts-container::-webkit-scrollbar {
     display: none;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .scrollbar {
     display: flex;
@@ -152,35 +121,6 @@
     background-color: var(--color-pink-medium);
     cursor: grab;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .post {
     padding: var(--spacing-4xl) var(--spacing-5xl);

@@ -82,6 +82,8 @@
 
 body {
     background-color: var(--color-bg-light);
+    display: flex;
+    flex-direction: column;
 }
 
 #background-grid {
@@ -95,8 +97,18 @@ body {
     z-index: -1;
 }
 
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
 main {
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
 }
 
 a {
