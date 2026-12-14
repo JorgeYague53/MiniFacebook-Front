@@ -9,27 +9,58 @@
 }
 
 #new-post-section {
-    position: relative;
-}
-
-#new-post-input {
-    width: 100%;
+    display: flex;
+    gap: var(--spacing-6xl);
+    align-items: end;
+    justify-content: space-between;
     min-height: 120px;
+    padding: var(--spacing-lg);
     border: var(--border-width) solid var(--color-green-dark);
     border-radius: var(--border-radius-medium);
     box-shadow: var(--shadow-hard-green);
     background-color: var(--color-bg-light);
-    font-size: var(--font-size-lg);
+   
 }
+
+
+#new-post-input {
+    padding: var(--spacing-none);
+    width: 100%;
+    min-height: 5lh;
+    outline: none;
+    border: none;
+    background-color: var(--color-bg-light);
+    font-size: var(--font-size-lg);
+    resize: none;
+    field-sizing: content;
+}
+
+#new-post-section:focus-within {
+    border-color: var(--color-pink-dark);
+    background-color: var(--color-pink-light);
+    box-shadow: var(--shadow-hard-pink);
+}
+
 
 #new-post-input::placeholder {
     color: var(--color-green-semilight);
 }
 
+#new-post-input:focus {
+  outline: none;
+  border: none;
+  background-color: var(--color-pink-light);
+}
+
+#new-post-input:focus::placeholder {
+  color: var(--color-pink-medium);
+}
+
+
+
+
 #new-post-btn {
-    position: absolute;
-    right: 1%;
-    bottom: 10%;
+    margin-bottom: 5px;
 }
 
 #posts-section {
