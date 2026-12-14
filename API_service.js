@@ -35,3 +35,7 @@ async function searchFollowersAPI (followers) {
 export async function createPostAPI(postInfo) {
     return await doPost("/posts/create", postInfo)
 }
+
+export async function getLatestPosts() {
+    return await doGet("/posts/latest")
+}
