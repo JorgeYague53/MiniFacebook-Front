@@ -31,3 +31,7 @@ async function logIn (loginInfo) {
 async function searchFollowers (followers) {
     return await doPost("/followers", followers)
 }
+
+async function createPost(postInfo) {
+    return await doPost("/posts/create", postInfo)
+}
