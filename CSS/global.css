@@ -82,13 +82,21 @@
 
 
 label {
+    font-family: var(--font-primary) ;
     display: flex;
     flex-direction: column ;
-    width: 100%;
+    width: fill;
+  
 
 }
 
-input::placeholder{
+input{
+    width: fill;
+    height: 48px;
+    border: var(--border-width);
+    border-color: var(--color-green-dark);
+
+
     
 }
 

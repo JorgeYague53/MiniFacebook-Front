@@ -173,8 +173,8 @@
 }
 
 
-
 #signup-form { 
+    width: 463px;;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -183,6 +183,7 @@
     border: 2px solid  var(--color-green-dark);
     border-radius: 4px;
     background-color: var(--color-bg-light);
+    padding-bottom: 10px;
 }
 
 #signup-form-header {
@@ -193,6 +194,7 @@
 }
 
 #signup-div-inputs {
+   
     display: flex; 
     flex-direction: column;
     padding: 10px;
@@ -201,10 +203,7 @@
 }
 
 
-#sign-up-form a {
-    text-decoration: underline;
-    color: var( --color-pink-medium)    
+#signup-pregunta {
+
+    
 }
-
-
-#
