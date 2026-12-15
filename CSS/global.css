@@ -79,6 +79,13 @@
     margin: 0;
     box-sizing: border-box;
 }
+label {
+    display: flex;
+    flex-direction: column ;
+    width: 100%;
+
+}
+
 
 body {background-image: url("../images/grid-tile.svg");
     background-color: var(--color-bg-light);
@@ -97,11 +104,17 @@ body {background-image: url("../images/grid-tile.svg");
 }
 
 main {
-    margin: 0 auto;
+    display:flex;
+    justify-content:center;
+    align-items: center;
+   
+    min-height: 80vh;
+    
 }
 
 a {
-    text-decoration: none;
+    color: var(--color-pink-medium);
+
 }
 
 ul {

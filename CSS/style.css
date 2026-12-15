@@ -161,16 +161,23 @@
   
 
 
-#sign-up-form { 
+#signup-form { 
     width: fit-content; 
-    align-items: center;
+    height: fit-content;
+    justify-content: center;
     padding: 10 ;   
     border: 2px solid  var(--color-green-dark);
     border-radius: 4px;
     background-color: var(--color-bg-light);
 }
 
-#sign-up-form-inputs {
+#sign-up-form-header {
+    padding: 10px;
+    border-bottom: 2px solid var(--color-green-dark);
+    background-color: var(--color-pink-medium)
+}
+
+#sign-up-div-inputs {
     display: flex; 
     flex-direction: column;
     padding: 10px;
@@ -179,18 +186,8 @@
 }
 
 
-#sign-up-form-header {
-    padding: 10px;
-    border-bottom: 2px solid var(--color-green-dark);
-    background-color: var(--color-pink-medium)
-}
 
-label {
-    display: flex;
-    flex-direction: column ;
-    width: 100%;
 
-}
 
 #sign-up-form a {
     text-decoration: underline;
