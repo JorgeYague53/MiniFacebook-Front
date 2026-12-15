@@ -21,11 +21,12 @@ async function createPost() {
     }
 
     await createPostAPI(newPost)
+    await displayLatestPosts()
 }
 
 async function displayLatestPosts() {
     let latestPostsList = await getLatestPostsAPI()    
-
+    getHTMLbyId("posts-container").innerHTML = ""
     latestPostsList.forEach(async post => {
         let user = await getUserByIdAPI(post.ownerId)
         getHTMLbyId("posts-container").innerHTML += `

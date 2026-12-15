@@ -7,7 +7,8 @@ async function doGet (endpoint) {
 }
 
 async function doPost (endpoint, body) {
-     let result = await fetch(URL+endpoint, {method: "POST",
+     let result = await fetch(URL+endpoint, {
+        method: "POST",
         headers: {
         "Content-Type": "application/json"
         },
@@ -36,6 +37,7 @@ async function searchFollowersAPI (followers) {
 
 export async function createPostAPI(postInfo) {
     return await doPost("/posts/create", postInfo)
+    
 }
 
 export async function getLatestPostsAPI() {

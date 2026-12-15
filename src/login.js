@@ -11,8 +11,11 @@ async function login() {
     })
 
     if (loginResult.success) {
-        alert("Todo bien")
-        
+        localStorage.setItem("userId", loginResult.user._id)
+        localStorage.setItem("userUsername", loginResult.user.username)
+        localStorage.setItem("userEmail", loginResult.user.email)
+        alert(loginResult.user.username + ": Correct log in")
+
     } else {
         alert("Todo mal")
     }
