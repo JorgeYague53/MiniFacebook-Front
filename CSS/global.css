@@ -109,6 +109,21 @@ ul {
     margin: 0;
 }
 
+textarea{
+    border: none;
+    outline: none;
+    padding: var(--spacing-none);
+}
+
+textarea::placeholder{
+    color: var(--color-green-semilight);
+}
+
+textarea:focus {
+  outline: none;
+  border: none;
+}
+
 /* Qué unidad utilizar según el elemento
 rem:  Tamaños de fuente, márgenes, paddings y gaps
 px:	Bordes, sombras y detalles muy precisos

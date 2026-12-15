@@ -42,13 +42,7 @@
     box-shadow: var(--shadow-hard-pink);
 }
 
-#new-post-input::placeholder {
-    color: var(--color-green-semilight);
-}
-
 #new-post-input:focus {
-  outline: none;
-  border: none;
   background-color: var(--color-pink-light);
 }
 

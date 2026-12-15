@@ -74,16 +74,37 @@ main {
 }
 
 .message {
-    background-color: var(--color-bg-light);
-    border: var(--border-width) solid var(--color-green-dark);
     border-radius: var(--border-radius-medium);
     padding: var(--spacing-3xl);
     display: flex;
     flex-direction: column;
-    justify-content: end;
     align-items: end;
-    max-width: 300px;
+    max-width: 450px;
     width: max-content;
+}
+
+.own-messages-container, .contact-messages-container{
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+}
+
+.own-messages-container {
+    align-items: end;
+}
+
+.contact-message {
+    background-color: var(--color-bg-light);
+        border: var(--border-width) solid var(--color-green-dark);
+
+}
+
+.own-message{
+    background-color: var(--color-pink-light);
+    border: var(--border-width) solid var(--color-pink-medium);
+
+
 }
 
 #send-message-section {
@@ -94,18 +115,33 @@ main {
 }
 
 #message-input-container {
+    display: flex;
+    gap: var(--spacing-6xl);
+    align-items: center;
     padding: var(--spacing-none);
     width: 100%;
     border: var(--border-width) solid var(--color-green-dark);
     box-shadow: var(--shadow-hard-green);
     border-radius: var(--border-radius-medium);
-    padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-lg) var(--spacing-3xl);
+    padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-xl);
 
 }
 
 #message-input {
-    outline: none;
-    border: none;
+    width: 100%;
+    min-height: 1lh;
     background-color: var(--color-bg-light);
     font-size: var(--font-size-lg);
+    resize: none;
+    field-sizing: content;
+}
+
+#message-input-container img {
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-medium);
+}
+
+#message-input-container img:hover {
+    padding: var(--spacing-md);
+    background-color: var(--color-pink-light);
 }
