@@ -43,3 +43,7 @@ export async function getLatestPostsAPI() {
 export async function getUserByIdAPI(id) {
     return await doGet(`/users/search-id/${id}`)
 }
+
+export async function postMessageAPI(message) {
+    return await doPost("/chat/send-message", message)
+}
