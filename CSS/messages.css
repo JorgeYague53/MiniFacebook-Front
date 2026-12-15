@@ -1,14 +1,34 @@
-main {
+body {
     margin: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
 }
 
-#messages-page-container, #contacts-section {
+#background-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+#messages-page-container {
+    flex: 1;
+    min-height: 0;
     display: flex;
     width: 100%;
 }
 
 #contacts-section {
     width: 30%;
+    min-height: 0;
+    display: flex;
 }
 
 #contacts-list {
@@ -21,7 +41,10 @@ main {
 }
 
 #chat-section {
-    width: 100%;
+    width: 70%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .user-info {
@@ -31,11 +54,23 @@ main {
 
 #messages-section {
     display: flex;
+    flex: 1;
+    min-height: 0;
     justify-content: space-between;
+    
 }
 
 #messages-container {
     padding: var(--spacing-3xl);
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none; 
+    -ms-overflow-style: none; 
+}
+
+#messages-container::-webkit-scrollbar {
+  display: none;
 }
 
 .message {
@@ -48,6 +83,7 @@ main {
     justify-content: end;
     align-items: end;
     max-width: 300px;
+    width: max-content;
 }
 
 #send-message-section {
