@@ -164,14 +164,6 @@
 
 /*Estilos del SIGN UP*/
 
-#signup-image {
-    width: 60%;
-    position: fixed;
-    bottom: 0;
-    right: 0;
-
-}
-
 
 #signup-form { 
     width: 463px;;
@@ -188,12 +180,14 @@
 
 #signup-form-header {
     color: var(--color-bg-light);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-regular);
     padding: 10px;
     border-bottom: 2px solid var(--color-green-dark);
     background-color: var(--color-pink-medium);
 }
 
-#signup-div-inputs {
+#signup-form-labelsInputs {
    
     display: flex; 
     flex-direction: column;
@@ -204,6 +198,18 @@
 
 
 #signup-pregunta {
+    padding: 10px;
+    text-align: center;
 
     
+}
+
+
+#signup-image {
+    width: 45%;
+    position: fixed;
+    pointer-events: none;
+    bottom: 0;
+    right: 0;
+
 }

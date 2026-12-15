@@ -75,7 +75,7 @@ async function displayLatestPosts() {
 }
 
 
-function signUp() {
+async function signUp() {
             var userName = document.getElementById('username').value;
             var email = document.getElementById('email').value;
             var password = document.getElementById('password').value;
@@ -86,7 +86,7 @@ function signUp() {
             if (password !== confirmpassword) {
                 alert ("Las contraseñas no coinciden")
             } else {
-                newUserAPI({
+               await newUserAPI({
                         user: userName,
                         email: email,
                         password: password,
@@ -100,7 +100,7 @@ function signUp() {
 
 async function login() {
    
-   let loginResult = await loginAPI({
+        let loginResult = await loginAPI({
         loginIdentifier: getHTMLbyId ("loginIndentifierInput").value,
         password: getHTMLbyId ("password-input").value
     })

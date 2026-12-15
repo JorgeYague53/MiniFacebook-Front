@@ -14,18 +14,17 @@
 </head>
 
 <body>
-    <header id="header-signup">
+    <header id="signup-header">
        
-        <div >
-            <h1>MiniFacebook</h1>
-        </div>
+        <h1>Mini Facebook</h1>
+        
     </header>
     <main>
         <div id="signup-form">
 
                 <p id="signup-form-header">Sign up on MiniFacebook</p>
                              
-                    <div id="signup-div-inputs">
+                    <div id="signup-form-labelsInputs">
                         <label>Username
                         <input type="text" id="username" placeholder="Introduce your username" /> 
                         </label>
@@ -35,16 +34,18 @@
                         <label>Password
                         <input type="password" id="password" placeholder="Introduce a password"/> 
                         </label>
-                        <label>Confirm
+                        <label>Confirm password
                         <input type="password" id="confirmpassword" placeholder="Confirm your password"/> 
                         </label>
-                        <label for="image">Select a picture
+                        <label >Añadir imagen
+                        <input type="file"  accept="image/*">
                         </label>
+                        <a class="button-primary-lg" id="signUp" >Sign up</a>
+                        
                     </div>
+                                      
 
-                  <a class="button-primary-lg">Sign up</a>  
-
-                     <p>¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a></p> 
+                <p id="signup-pregunta">¿Ya tienes cuenta? <a href="login.html">Log in here</a></p> 
         </div>
 
         <img id="signup-image" src="Assets/Juventud creativa.png" />
