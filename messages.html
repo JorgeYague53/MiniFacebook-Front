@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniFacebook - Messages</title>
+    <link rel="stylesheet" href="CSS/components/buttons.css">
+    <link rel="stylesheet" href="CSS/global.css">
+    <link rel="stylesheet" href="CSS/components/header.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/messages.css">
+</head>
+
+<body>
+    <header>
+        <div id="logo-container">
+            <h1>MiniFacebook</h1>
+        </div>
+        <nav>
+            <ul id="menu">
+                <li class="button-secondary-lg"><a href="index.html">Home</a></li>
+                <li class="button-secondary-lg clicked"><a href="messages.html">Messages</a></li>
+                <li class="button-secondary-lg"><a href="people.html">People</a></li>
+            </ul>
+        </nav>
+        <div id="user-menu-container">
+            <div class="user-img-container" id="logged-user-img-container">
+                <img id="logged-user-img" src="" alt="">
+            </div>
+
+            <ul class="dropdown-menu" id="user-actions-menu">
+                <li class="dropdown-menu-option"><a href="">My profile</a></li>
+                <li class="dropdown-menu-option"><a href="">Log out</a></li>
+            </ul>
+        </div>
+
+    </header>
+    <div id="background-grid"></div>
+
+    <main>
+        <div id="messages-page-container">
+            <div id="contacts-section">
+                <div id="contacts-list">
+                    <div id="contact">
+                        <div class="user-info">
+                            <div class="user-img-container">
+                                <img src="" alt="">
+                            </div>
+                            <div class="">
+                                <div class="user-text">
+                                    <p class="name">Name</p>
+                                    <p class="username">@username</p>
+                                </div>
+                                <p class="date">00/00/0000</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrollbar">
+                    <div class="scroll-btn" id="scroll-up">
+                        <img src="images/icon-scrollbar.svg" alt="">
+                    </div>
+
+                    <div class="scroll-track" id="scroll-track">
+                        <div class="scroll-thumb" id="scroll-thumb"></div>
+                    </div>
+
+                    <div class="scroll-btn" id="scroll-down">
+                        <img src="images/icon-scrollbar.svg" alt="">
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="chat-section">
+                <div class="user-info">
+                    <div class="user-img-container">
+                        <img src="" alt="">
+                    </div>
+
+                    <div class="user-text">
+                        <p class="name">Name</p>
+                        <p class="username">@username</p>
+                    </div>
+                </div>
+
+                <div id="messages-section">
+
+                    <div id="messages-container">
+                        <div class="message contact-message">
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda maiores inventore
+                                ea consequatur deserunt amet! Repudiandae, odit! Harum saepe molestiae impedit
+                                doloremque voluptate sunt quos libero explicabo velit exercitationem. Neque?</p>
+                            <p>00:00</p>
+                        </div>
+
+                        <div class="message own-message">
+                            <p>Lorem Neque?</p>
+                            <p>00:01</p>
+                        </div>
+
+                        <div class="message own-message">
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda maiores inventore
+                            </p>
+                            <p>00:03</p>
+                        </div>
+
+                    </div>
+
+                    <div class="scrollbar">
+                        <div class="scroll-btn" id="scroll-up">
+                            <img src="images/icon-scrollbar.svg" alt="">
+                        </div>
+
+                        <div class="scroll-track" id="scroll-track">
+                            <div class="scroll-thumb" id="scroll-thumb"></div>
+                        </div>
+
+                        <div class="scroll-btn" id="scroll-down">
+                            <img src="images/icon-scrollbar.svg" alt="">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="send-message-section">
+                    <div id="message-input-container" >
+                        <input type="text" name="message-input" id="message-input">
+                        <img src="images/icon-send.svg" alt="">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
