@@ -8,6 +8,11 @@ header {
     flex-shrink: 0;
 }
 
+#header-signup { 
+    justify-content: center;
+}
+
+
 #logo-container {
     width: 250px;
 }
