@@ -79,12 +79,21 @@
     margin: 0;
     box-sizing: border-box;
 }
+
+
 label {
     display: flex;
     flex-direction: column ;
     width: 100%;
 
 }
+
+input::placeholder{
+    
+}
+
+
+
 
 
 body {background-image: url("../images/grid-tile.svg");

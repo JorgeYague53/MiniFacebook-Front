@@ -161,23 +161,38 @@
   
 
 
+
+/*Estilos del SIGN UP*/
+
+#signup-image {
+    width: 60%;
+    position: fixed;
+    bottom: 0;
+    right: 0;
+
+}
+
+
+
 #signup-form { 
-    width: fit-content; 
-    height: fit-content;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
-    padding: 10 ;   
+    padding: 10 ;  
+    gap: 10px; 
     border: 2px solid  var(--color-green-dark);
     border-radius: 4px;
     background-color: var(--color-bg-light);
 }
 
-#sign-up-form-header {
+#signup-form-header {
+    color: var(--color-bg-light);
     padding: 10px;
     border-bottom: 2px solid var(--color-green-dark);
-    background-color: var(--color-pink-medium)
+    background-color: var(--color-pink-medium);
 }
 
-#sign-up-div-inputs {
+#signup-div-inputs {
     display: flex; 
     flex-direction: column;
     padding: 10px;
@@ -186,10 +201,10 @@
 }
 
 
-
-
-
 #sign-up-form a {
     text-decoration: underline;
     color: var( --color-pink-medium)    
 }
+
+
+#
