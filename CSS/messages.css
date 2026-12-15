@@ -47,10 +47,37 @@ main {
     flex-direction: column;
 }
 
+
+
 .user-info {
     background-color: var(--color-bg-light);
     border-bottom: var(--border-width) solid var(--color-green-dark);
+    padding: var(--spacing-2xl) var(--spacing-3xl);
 }
+
+.user-text{
+    width: 100%;
+}
+
+.date-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.name {
+    width: 100%;
+}
+
+.date {
+    font-size: var(--font-size-xs);
+}
+
+.date, .username {
+    color: var(--color-green-medium);
+}
+
+
 
 #messages-section {
     display: flex;
@@ -147,4 +174,9 @@ main {
 #message-input-container img:hover {
     padding: var(--spacing-md);
     background-color: var(--color-pink-light);
+}
+
+.scroll-btn {
+    border-radius: 0;
+    border-top: none;
 }
