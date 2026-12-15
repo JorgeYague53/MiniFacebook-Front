@@ -27,7 +27,7 @@ async function searchUserAPI (users) {
 }
 
 export async function loginAPI (loginInfo) {
-    return await doPost("/log-in", loginInfo)
+    return await doPost("/account/log-in", loginInfo)
 }
 
 async function searchFollowersAPI (followers) {
