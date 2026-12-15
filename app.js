@@ -5,9 +5,9 @@ import { newUserAPI } from "./API_service.js";
 
 
 
-giveUserIconActions()
-addEventToPostBtn()
-addEventToLoginButtom()
+// giveUserIconActions()
+// addEventToPostBtn()
+addEventToLoginButton()
 
 
 function searchUsers(users) {
@@ -113,6 +113,7 @@ async function login() {
 
 }
 
-function addEventToLoginButtom() {
+function addEventToLoginButton() {
+    console.log("hola")
     getHTMLbyId("login-button").addEventListener("click", login)
 }
