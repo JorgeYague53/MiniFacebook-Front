@@ -1,0 +1,27 @@
+import { loginAPI } from "../API_service.js";
+import { getHTMLbyId } from "../app.js";
+
+addEventToLoginButton()
+
+async function login() {
+
+    let loginResult = await loginAPI({
+        loginIdentifier: getHTMLbyId("loginIndentifierInput").value,
+        password: getHTMLbyId("password-input").value
+    })
+
+    if (loginResult.success) {
+        localStorage.setItem("userId", loginResult.user._id)
+        localStorage.setItem("userUsername", loginResult.user.username)
+        localStorage.setItem("userEmail", loginResult.user.email)
+        alert(loginResult.user.username + ": Correct log in")
+
+    } else {
+        alert("Todo mal")
+    }
+
+}
+
+function addEventToLoginButton() {
+    getHTMLbyId("login-button").addEventListener("click", login)
+}

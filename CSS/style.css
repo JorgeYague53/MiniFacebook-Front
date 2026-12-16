@@ -1,4 +1,6 @@
-/* MAIN */
+
+
+
 
 #home-page-container {
     margin: var(--spacing-7xl) auto;
@@ -148,4 +150,48 @@
 .username {
     font-weight: var(--font-weight-regular);
     font-size: var(--font-size-xxs);
+
+}
+
+#logo-container-sign-up {
+    margin-left: auto;
+    margin-right: auto;
+}
+  
+
+
+#sign-up-form { 
+    width: fit-content; 
+    align-items: center;
+    padding: 10 ;   
+    border: 2px solid  var(--color-green-dark);
+    border-radius: 4px;
+    background-color: var(--color-bg-light);
+}
+
+#sign-up-form-inputs {
+    display: flex; 
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+   
+}
+
+
+#sign-up-form-header {
+    padding: 10px;
+    border-bottom: 2px solid var(--color-green-dark);
+    background-color: var(--color-pink-medium)
+}
+
+label {
+    display: flex;
+    flex-direction: column ;
+    width: 100%;
+
+}
+
+#sign-up-form a {
+    text-decoration: underline;
+    color: var( --color-pink-medium)    
 }

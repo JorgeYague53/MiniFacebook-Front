@@ -1,11 +1,14 @@
 const URL = "http://localhost:3000"
+
 async function doGet (endpoint) {
     let result = await fetch(URL+endpoint)
     return await result.json()
 
 }
+
 async function doPost (endpoint, body) {
-     let result = await fetch(URL+endpoint, {method: "POST",
+     let result = await fetch(URL+endpoint, {
+        method: "POST",
         headers: {
         "Content-Type": "application/json"
         },
@@ -15,7 +18,7 @@ async function doPost (endpoint, body) {
     return await result.json()
 }
 
-async function newUserAPI (userData){
+export async function newUserAPI (userData){
     return await doPost("/account/new", userData)
     
 }
@@ -24,8 +27,8 @@ async function searchUserAPI (users) {
     return await doGet("/search", users)
 }
 
-async function logInAPI (loginInfo) {
-    return await doPost("/log-in", loginInfo)
+export async function loginAPI (loginInfo) {
+    return await doPost("/account/log-in", loginInfo)
 }
 
 async function searchFollowersAPI (followers) {
@@ -34,6 +37,7 @@ async function searchFollowersAPI (followers) {
 
 export async function createPostAPI(postInfo) {
     return await doPost("/posts/create", postInfo)
+    
 }
 
 export async function getLatestPostsAPI() {

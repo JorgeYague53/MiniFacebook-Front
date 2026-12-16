@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniFacebook - My Profile</title>
+    <link rel="stylesheet" href="CSS/components/buttons.css">
+    <link rel="stylesheet" href="CSS/global.css">
+    <link rel="stylesheet" href="CSS/components/header.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/pages/profile.css">
+
+</head>
+
+<body>
+    <header>
+        <div id="logo-container">
+            <h1>MiniFacebook</h1>
+        </div>
+        <nav>
+            <ul id="menu">
+                <li class="button-secondary-lg clicked"><a href="index.html">Home</a></li>
+                <li class="button-secondary-lg"><a href="messages.html">Messages</a></li>
+                <li class="button-secondary-lg"><a href="people.html">People</a></li>
+            </ul>
+        </nav>
+        <div id="user-menu-container">
+            <div class="user-img-container" id="logged-user-img-container">
+                <img id="logged-user-img" src="" alt="">
+            </div>
+
+            <ul class="dropdown-menu" id="user-actions-menu">
+                <li class="dropdown-menu-option"><a href="">My profile</a></li>
+                <li class="dropdown-menu-option"><a href="">Log out</a></li>
+            </ul>
+        </div>
+
+    </header>
+    <div id="background-grid"></div>
+    <main>
+    <aside id="user-profile-container">
+        <div class="user-img-container" id="profile-img-container">
+            <img id="profile-img" src="" alt="">
+        </div>
+        <h2 id="profile-name">Name</h2>
+        <p id="profile-username">@username</p>
+        <p id="profile-bio">Bio goes here</p>
+        <a class="button-primary-lg" id="edit-profile-btn">Edit profile</a>
+    </aside>
+
+    <section id="my-profile-main">
+        <nav id="profile-tabs">
+            <ul id="menu"></ul>
+            <li class="button-secondary-md"><a href="#">Posts</a></li>
+            <li class="button-secondary-md clicked"><a href="#">Followers</a></li>
+            <li class="button-secondary-md"><a href="#">Following</a></li>
+        </nav>
+
+        <div id="search-bar">
+            <input type="text" placeholder="Search">
+            <img src="images/icon-search.svg" alt="">
+        </div>
+
+        <div id="followers-section">
+            <div id="followers-container">
+        
+                <div class="follower">
+                    <div class="user-img-container"><img src="" alt=""></div>
+                    <div class="user-text">
+                        <p class="username">@username</p>
+                        <p class="name">Name</p>
+                    </div>
+                    <a class="button-secondary-lg follow-btn">Following</a>
+                </div>
+            </div>
+
+            <div class="scrollbar">
+                <div class="scroll-btn" id="scroll-up"><img src="images/icon-scrollbar.svg" alt=""></div>
+                <div class="scroll-track" id="scroll-track">
+                    <div class="scroll-thumb" id="scroll-thumb"></div>
+                </div>
+                <div class="scroll-btn" id="scroll-down"><img src="images/icon-scrollbar.svg" alt=""></div>
+            </div>
+        </div>
+    </section>
+</main>
+    <footer>
+
+    </footer>
+    <script type="module" src="app.js"></script>
+    <script type="module" src="src/home.js"></script>
+</body>
+
+</html>
