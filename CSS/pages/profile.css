@@ -29,15 +29,32 @@ main {
     align-items: flex-start;
     gap: 12px;
 }
+#user-img-container {
+    width: min(100px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+    border: 1px solid #333;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
 
 #profile-img-container {
     width: min(200px, 100%);
     height: auto;
     aspect-ratio: 1;
-    border: 2px solid #333;
+    border: 1px solid #333;
     border-radius: 50%;
     overflow: hidden;
     margin-bottom: 24px;
+}
+.mini-user-img-container {
+    width: min(40px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+    border: 2px solid #333;
+    border-radius: 50%;
+    overflow: hidden;
 }
 
 #profile-img-container img {
@@ -169,7 +186,6 @@ main {
     width: 24px;
     display: flex;
     flex-direction: column;
-    border: 2px solid #333;
     background: #FFFBF5;
 }
 
