@@ -1,6 +1,6 @@
-* {
+/* * {
     box-sizing: border-box;
-}
+} */
 
 
 main {
@@ -60,13 +60,13 @@ main {
     margin: 12px 0 24px;
 }
 
-#edit-profile-btn {
+/* #edit-profile-btn {
     white-space: nowrap;
 }
 #edit-profile-btn:hover {
     background-color: #b0506a;
     color: #FFFBF5;
-}
+} */
 
 
 #my-profile-main {
@@ -90,7 +90,7 @@ main {
     background: #FFFBF5;
 }
 
-#profile-tabs .tab {
+/* #profile-tabs .tab {
     padding: 4px 8px;
     text-decoration: none;
     color: #333;
@@ -99,7 +99,7 @@ main {
 #profile-tabs .tab.active {
     background: #b0506a;
     color: #FFFBF5;
-}
+} */
 
 
 

@@ -1,0 +1,78 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+main {
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+#people-page-container {
+    margin: var(--spacing-7xl) auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: var(--spacing-5xl);
+    min-width: 780px;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#recommendations-section {
+    background-color: var(--color-bg-light);
+    border: var(--border-width) solid var(--color-green-dark);
+    border-radius: var(--border-radius-medium);
+}
+
+#section-title-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm);
+    padding-left: var(--spacing-3xl);
+    background-color: var(--color-pink-medium);
+    border-bottom: var(--border-width) solid var(--color-green-dark);
+}
+
+#section-title {
+    color: var(--color-bg-light);
+    font-size: var(--font-size-2xl);
+}
+
+#section-content {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-3xl);
+}
+
+.user-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-width) solid var(--color-green-light);
+    padding: var(--spacing-3xl);
+    border-radius: var(--border-radius-medium);
+}
+
+.name, .username {
+    text-align: center;
+}
+
+#close-btn {
+    display: block;
+    background-color: var(--color-bg-light);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-medium);
+}
+
+#close-btn:hover {
+    padding: var(--spacing-md);
+    background-color: var(--color-pink-light);
+}
