@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniFacebook - People</title>
+    <link rel="stylesheet" href="CSS/components/buttons.css">
+    <link rel="stylesheet" href="CSS/components/search-bar.css">
+    <link rel="stylesheet" href="CSS/components/scrollbar.css">
+    <link rel="stylesheet" href="CSS/global.css">
+    <link rel="stylesheet" href="CSS/components/header.css">
+    <link rel="stylesheet" href="CSS/people.css">
+</head>
+
+<body>
+    <header>
+        <div id="logo-container">
+            <h1>MiniFacebook</h1>
+        </div>
+        <nav>
+            <ul id="menu">
+                <li class="button-secondary-lg "><a href="index.html">Home</a></li>
+                <li class="button-secondary-lg"><a href="messages.html">Messages</a></li>
+                <li class="button-secondary-lg clicked"><a href="people.html">People</a></li>
+            </ul>
+        </nav>
+        <div id="user-menu-container">
+            <div class="user-img-container" id="logged-user-img-container">
+                <img id="logged-user-img" src="" alt="">
+            </div>
+
+            <ul class="dropdown-menu" id="user-actions-menu">
+                <li class="dropdown-menu-option"><a href="my-profile.html">My profile</a></li>
+                <li class="dropdown-menu-option"><a href="">Log out</a></li>
+            </ul>
+        </div>
+    </header>
+    <div id="background-grid"></div>
+    <main>
+        <div id="people-page-container">
+            <div id="search-bar">
+                <input type="text" placeholder="Discover people">
+                <img src="images/icon-search.svg" alt="">
+            </div>
+            <div id="recommendations-section">
+                <div id="section-title-container">
+                    <p id="section-title">People you may know</p>
+                    <div id="btn-container">
+                        <img id="close-btn" src="images/icon-cross.svg" alt="">
+                    </div>
+                </div>
+                <div id="section-content">
+                    <div class="user-card">
+                        <div class="user-info">
+                            <div class="user-img-container">
+                                <img src="" alt="">
+                            </div>
+
+                            <div class="user-text">
+                                    <p class="name">Name</p>
+                                    <p class="username">@username</p>
+                            </div>
+                        </div>
+                        <a class="button-primary-md">Follow</a>
+                    </div>
+                    <div class="user-card">
+                        <div class="user-info">
+                            <div class="user-img-container">
+                                <img src="" alt="">
+                            </div>
+
+                            <div class="user-text">
+                                    <p class="name">Name</p>
+                                    <p class="username">@username</p>
+                            </div>
+                        </div>
+                        <a class="button-primary-md">Follow</a>
+                    </div>
+                    <div class="user-card">
+                        <div class="user-info">
+                            <div class="user-img-container">
+                                <img src="" alt="">
+                            </div>
+
+                            <div class="user-text">
+                                    <p class="name">Name</p>
+                                    <p class="username">@username</p>
+                            </div>
+                        </div>
+                        <a class="button-primary-md">Follow</a>
+                    </div>
+                    <div class="user-card">
+                        <div class="user-info">
+                            <div class="user-img-container">
+                                <img src="" alt="">
+                            </div>
+
+                            <div class="user-text">
+                                    <p class="name">Name</p>
+                                    <p class="username">@username</p>
+                            </div>
+                        </div>
+                        <a class="button-primary-md">Follow</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>

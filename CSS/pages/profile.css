@@ -86,33 +86,6 @@ main {
     border-radius: var(--border-radius-medium);
 }
 
-#profile-tabs .tab {
-    padding: var(--spacing-xs) var(--spacing-md);
-}
-
-#profile-tabs .tab.active {
-    background: var(--color-pink-medium);
-    color: var(--color-bg-light);
-}
-
-/* Search bar */
-#search-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--spacing-xl) var(--spacing-3xl);
-    background: var(--color-bg-light);
-    border: var(--border-width) solid var(--color-green-dark);
-    border-radius: var(--border-radius-medium);
-    box-shadow: var(--shadow-hard-green);
-}
-
-#search-bar input {
-    flex: 1;
-    border: none;
-    outline: none;
-    background: transparent;
-}
 
 #search-bar input::placeholder {
     color: var(--color-green-semilight);
@@ -150,4 +123,8 @@ main {
 
 .follower .user-text {
     flex: 1;
+}
+
+.follower .user-text p {
+    margin: 0;
 }

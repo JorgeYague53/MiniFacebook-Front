@@ -1,0 +1,21 @@
+#search-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-xl) var(--spacing-3xl);
+    background: var(--color-bg-light);
+    border: var(--border-width) solid var(--color-green-dark);
+    border-radius: var(--border-radius-medium);
+    box-shadow: var(--shadow-hard-green);
+}
+
+#search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+#search-bar input::placeholder {
+    color: var(--color-green-semilight);
+}
