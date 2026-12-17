@@ -1,12 +1,14 @@
 import { getHTMLbyId } from "../app.js"
 import { postMessageAPI, getChatsAPI } from "../API_service.js"
 
-displayOpenedChats()
-addEventToSendMessageBtn()
+let currentUser = {}
 
-window.addEventListener("keypress", (e) => {
-    if (e.key == "Enter") sendMessage()
-})
+displayOpenedChats()
+// addEventToSendMessageBtn()
+
+// window.addEventListener("keypress", (e) => {
+//     if (e.key == "Enter") sendMessage()
+// })
 
 function addEventToSendMessageBtn() {
     getHTMLbyId("send-message-btn").addEventListener("click", sendMessage)
@@ -38,7 +40,7 @@ async function displayOpenedChats() {
     let usersList = await getChatsAPI(localStorage.getItem("userId"))
     usersList.forEach(user => {
        getHTMLbyId("contacts-list").innerHTML += `
-        <div id="contact">
+        <div class="contact" id="contact-${user.followerUsername}">
             <div class="user-info">
                 <div class="user-img-container">
                     <img src="" alt="">
@@ -55,5 +57,25 @@ async function displayOpenedChats() {
         </div>
     `  
     });
+    addEventToUsers(usersList)
     
+}
+
+function addEventToUsers(usersList) {
+    usersList.forEach(user => {
+       getHTMLbyId(`contact-${user.followerUsername}`).addEventListener("click", ()=> {
+        openChat(user)
+    }) 
+    })
+    
+}
+
+
+async function openChat(user) {
+    currentUser = user;
+
+    let messagesHTML = await fetch("messages-section.html")
+    getHTMLbyId("chat-section").innerHTML = await messagesHTML.text()
+    getHTMLbyId("name").innerText = currentUser.followerName
+    // getHTMLbyId("name").innerText = currentUser.profilePhotoURL
 }
