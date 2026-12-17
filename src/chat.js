@@ -1,6 +1,7 @@
 import { getHTMLbyId } from "../app.js"
-import { postMessageAPI } from "../API_service.js"
+import { postMessageAPI, getChatsAPI } from "../API_service.js"
 
+displayOpenedChats()
 addEventToSendMessageBtn()
 
 window.addEventListener("keypress", (e) => {
@@ -33,26 +34,26 @@ async function sendMessage() {
     }
 }
 
-// async function displayOpenedChats() { 
-//     let chatsList = await getChatsAPI(userId)
-//     chatsList.forEach(chat => {
-//        getHTMLbyId("contacts-list").innerHTML += `
-//         <div id="contact">
-//             <div class="user-info">
-//                 <div class="user-img-container">
-//                     <img src="" alt="">
-//                 </div>
+async function displayOpenedChats() { 
+    let usersList = await getChatsAPI(localStorage.getItem("userId"))
+    usersList.forEach(user => {
+       getHTMLbyId("contacts-list").innerHTML += `
+        <div id="contact">
+            <div class="user-info">
+                <div class="user-img-container">
+                    <img src="" alt="">
+                </div>
 
-//                 <div class="user-text">
-//                     <div class="date-container">
-//                         <p class="name">Name</p>
-//                         <p class="date">00/00/0000</p>
-//                     </div>
-//                     <p class="username">@username</p>
-//                 </div>
-//             </div>
-//         </div>
-//     `  
-//     });
+                <div class="user-text">
+                    <div class="date-container">
+                        <p class="name">${user.followerName}</p>
+                        <p class="date">00/00/0000</p>
+                    </div>
+                    <p class="username">${user.followerUsername}</p>
+                </div>
+            </div>
+        </div>
+    `  
+    });
     
-// }
+}

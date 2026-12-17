@@ -53,5 +53,5 @@ export async function postMessageAPI(message) {
 }
 
 export async function getChatsAPI(userId) {
-    return await doPost("/chat/chats", {userId})
+    return await doPost("/chat/users", {userId})
 }
