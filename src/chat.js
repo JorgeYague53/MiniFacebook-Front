@@ -36,10 +36,10 @@ async function sendMessage() {
     }
 }
 
-async function displayOpenedChats() { 
+async function displayOpenedChats() {
     let usersList = await getChatsAPI(localStorage.getItem("userId"))
     usersList.forEach(user => {
-       getHTMLbyId("contacts-list").innerHTML += `
+        getHTMLbyId("contacts-list").innerHTML += `
         <div class="contact" id="contact-${user.followerUsername}">
             <div class="user-info">
                 <div class="user-img-container">
@@ -55,19 +55,19 @@ async function displayOpenedChats() {
                 </div>
             </div>
         </div>
-    `  
+    `
     });
     addEventToUsers(usersList)
-    
+
 }
 
 function addEventToUsers(usersList) {
     usersList.forEach(user => {
-       getHTMLbyId(`contact-${user.followerUsername}`).addEventListener("click", ()=> {
-        openChat(user)
-    }) 
+        getHTMLbyId(`contact-${user.followerUsername}`).addEventListener("click", () => {
+            openChat(user)
+        })
     })
-    
+
 }
 
 
@@ -86,42 +86,49 @@ async function displayMessages(user) {
     let user1 = localStorage.getItem("userId")
     let user2 = user._id
 
-
-
     // let conversation = await getChatMessagesAPI(user1, user2)
 
-    let m
-
     let messages = [
-    {
-        sender: "1",
-        receiver: "2",
-        message: "hola",
-        date: Date.now()
-    },
-    {
-        sender: "1",
-        receiver: "2",
-        message: "que tal?",
-        date: Date.now()
-    },
-    {
-        sender: "2",
-        receiver: "1",
-        message: "bien, tu?",
-        date: Date.now()
-    }
-]
+        {
+            sender: "1",
+            receiver: "2",
+            message: "hola",
+            date: Date.now()
+        },
+        {
+            sender: "1",
+            receiver: "2",
+            message: "que tal?",
+            date: Date.now()
+        },
+        {
+            sender: "2",
+            receiver: "1",
+            message: "bien, tu?",
+            date: Date.now()
+        }
+    ]
 
- 
-messages.forEach(message => {
-    getHTMLbyId("messages-container").innerHTML += `
-            <div class="message">
-                <p>${message.message}</p>
-                <p>${message.date}</p>
+
+    messages.forEach(message => {
+        let messageClass
+        let containerAlign
+
+        if (message.sender == "1") {
+            messageClass = "own-message"
+            containerAlign = "right-align"
+        } 
+        if (message.sender == "2") {
+            messageClass = "contact-message"
+        } 
+
+        getHTMLbyId("messages-container").innerHTML += `
+            <div class="${containerAlign}">
+                <div class="message ${messageClass}">
+                    <p>${message.message}</p>
+                    <p>${message.date}</p>
+                </div>
             </div>
-       
-    `
-})
-    
+            `
+    })
 }
