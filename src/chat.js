@@ -104,7 +104,7 @@ async function displayMessages(user) {
         {
             sender: "2",
             receiver: "1",
-            message: "bien, tu?",
+            message: "bien, tu? Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque condimentum arcu eu felis faucibus luctus. Maecenas ut sollicitudin ligula, nec mattis velit.",
             date: Date.now()
         }
     ]
@@ -117,18 +117,28 @@ async function displayMessages(user) {
         if (message.sender == "1") {
             messageClass = "own-message"
             containerAlign = "right-align"
-        } 
+        }
         if (message.sender == "2") {
             messageClass = "contact-message"
-        } 
+        }
+
+        let formatedDate = formatDateToTime(message.date)
 
         getHTMLbyId("messages-container").innerHTML += `
             <div class="${containerAlign}">
                 <div class="message ${messageClass}">
-                    <p>${message.message}</p>
-                    <p>${message.date}</p>
+                    <p class="message-text">${message.message}</p>
+                    <p class="date">${formatedDate}</p>
                 </div>
             </div>
             `
+    })
+}
+
+
+function formatDateToTime(date) {
+    return new Date(date).toLocaleTimeString("es-ES", {
+        hour: "2-digit",
+        minute: "2-digit"
     })
 }
