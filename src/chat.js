@@ -1,5 +1,5 @@
 import { getHTMLbyId } from "../app.js"
-import { postMessageAPI, getChatsAPI } from "../API_service.js"
+import { postMessageAPI, getChatsAPI, getChatMessagesAPI } from "../API_service.js"
 
 let currentUser = {}
 
@@ -78,4 +78,50 @@ async function openChat(user) {
     getHTMLbyId("chat-section").innerHTML = await messagesHTML.text()
     getHTMLbyId("name").innerText = currentUser.followerName
     // getHTMLbyId("name").innerText = currentUser.profilePhotoURL
+
+    displayMessages(user)
+}
+
+async function displayMessages(user) {
+    let user1 = localStorage.getItem("userId")
+    let user2 = user._id
+
+
+
+    // let conversation = await getChatMessagesAPI(user1, user2)
+
+    let m
+
+    let messages = [
+    {
+        sender: "1",
+        receiver: "2",
+        message: "hola",
+        date: Date.now()
+    },
+    {
+        sender: "1",
+        receiver: "2",
+        message: "que tal?",
+        date: Date.now()
+    },
+    {
+        sender: "2",
+        receiver: "1",
+        message: "bien, tu?",
+        date: Date.now()
+    }
+]
+
+ 
+messages.forEach(message => {
+    getHTMLbyId("messages-container").innerHTML += `
+            <div class="message">
+                <p>${message.message}</p>
+                <p>${message.date}</p>
+            </div>
+       
+    `
+})
+    
 }
