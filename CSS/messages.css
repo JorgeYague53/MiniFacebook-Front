@@ -33,9 +33,23 @@ main {
 #contacts-list {
     display: flex;
     flex-direction: column;
-    gap: var();
     background-color: var(--color-bg-light);
     width: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#contacts-list::-webkit-scrollbar {
+    display: none;
+}
+
+.contact {
+    border-bottom: var(--border-width) solid var(--color-green-dark);
+}
+
+.contact .user-info, .contact:last-child   {
+    border: 0;
 }
 
 #chat-section {
@@ -85,13 +99,14 @@ main {
     padding: var(--spacing-3xl);
     flex: 1;
     min-height: 0;
-    overflow-y: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
     display: flex;
     flex-direction: column;
-    justify-content: end;
     gap: var(--spacing-md);
+    overflow-y: auto;
+}
+
+#messages-container > :first-child {
+    margin-top: auto;
 }
 
 #messages-container::-webkit-scrollbar {

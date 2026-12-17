@@ -104,7 +104,7 @@ async function displayMessages(user) {
         {
             sender: "2",
             receiver: "1",
-            message: "bien, tu? Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque condimentum arcu eu felis faucibus luctus. Maecenas ut sollicitudin ligula, nec mattis velit.",
+            message: "bien, tu?",
             date: Date.now()
         }
     ]
@@ -131,10 +131,11 @@ async function displayMessages(user) {
                     <p class="date">${formatedDate}</p>
                 </div>
             </div>
-            `
+            ` 
     })
-}
 
+    getHTMLbyId("messages-container").scrollTop = getHTMLbyId("messages-container").scrollHeight;
+}
 
 function formatDateToTime(date) {
     return new Date(date).toLocaleTimeString("es-ES", {
