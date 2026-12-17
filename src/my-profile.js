@@ -14,8 +14,16 @@ getHTMLbyId("search-input").addEventListener("input", async (event) => {
                         <p class="username">${user.username}</p>
                         <p class="name">${user.name}</p>
                     </div>
-                    <a class="button-primary-md" href="#" id="follow-btn">Following</a>
+                    <a id ="btn-follow-${user.username}" class="button-primary-md" href="#" id="follow-btn">Following</a>
                 </div>
         `
     })
+    searchResults.forEach((user) => {
+        getHTMLbyId(`btn-follow-${user.username}`).addEventListener("click", () => {
+            doFollowing(user)
+        })
 })
+})
+function doFollowing(user) {
+    console.log(user)
+}
