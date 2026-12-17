@@ -159,6 +159,29 @@ textarea:focus {
     border: none;
 }
 
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+.user-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing--2);
+}
+
+.name {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-lg);
+}
+
+.username {
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-xxs);
+
+}
+
 /* Qué unidad utilizar según el elemento
 rem:  Tamaños de fuente, márgenes, paddings y gaps
 px:	Bordes, sombras y detalles muy precisos

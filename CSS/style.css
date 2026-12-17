@@ -1,128 +1,9 @@
-#home-page-container {
-    margin: var(--spacing-7xl) auto;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: var(--spacing-5xl);
-    min-width: 780px;
-    min-height: 0;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-#new-post-section {
-    display: flex;
-    gap: var(--spacing-6xl);
-    align-items: end;
-    justify-content: space-between;
-    padding: var(--spacing-lg);
-    border: var(--border-width) solid var(--color-green-dark);
-    border-radius: var(--border-radius-medium);
-    box-shadow: var(--shadow-hard-green);
-    background-color: var(--color-bg-light);
-}
-
-#new-post-input {
-    padding: var(--spacing-none);
-    width: 100%;
-    min-height: 4lh;
-    outline: none;
-    border: none;
-    background-color: var(--color-bg-light);
-    font-size: var(--font-size-lg);
-    resize: none;
-    field-sizing: content;
-}
-
-#new-post-section:focus-within {
-    border-color: var(--color-pink-dark);
-    background-color: var(--color-pink-light);
-    box-shadow: var(--shadow-hard-pink);
-}
-
-#new-post-input:focus {
-  background-color: var(--color-pink-light);
-}
-
-#new-post-input:focus::placeholder {
-  color: var(--color-pink-medium);
-}
-
-#new-post-btn {
-    margin-bottom: 5px;
-}
-
-#posts-section {
-    display: flex;
-    gap: var(--spacing-3xl);
-    flex: 1;
-    min-height: 0;
-}
-
-#posts-container {
-    border: var(--border-width) solid var(--color-green-dark);
-    border-radius: var(--border-radius-medium);
-    background-color: var(--color-bg-light);
-    padding: var(--spacing-3xl);
-    scrollbar-width: none;
-    overflow-y: auto;
-    width: 100%;
-    flex: 1;
-    min-height: 0;
-    box-sizing: border-box;
-}
-
-#posts-container::-webkit-scrollbar {
-    display: none;
-}
-
-
-
-.post {
-    padding: var(--spacing-4xl) var(--spacing-5xl);
-    border-bottom: var(--border-width) solid var(--color-green-dark);
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xl);
-}
-
-.post:last-child {
-    border-bottom: none;
-}
-
-.user-info {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xl);
-}
-
-.user-text {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing--2);
-}
-
-.name {
-    font-weight: var(--font-weight-semibold);
-    font-size: var(--font-size-lg);
-}
-
-.username {
-    font-weight: var(--font-weight-regular);
-    font-size: var(--font-size-xxs);
-
-}
+/*Estilos del SIGN UP*/
 
 #logo-container-sign-up {
     margin-left: auto;
     margin-right: auto;
 }
-  
-
-
-
-/*Estilos del SIGN UP*/
-
 
 #signup-form { 
     width: 463px;;
@@ -151,18 +32,13 @@
     display: flex; 
     flex-direction: column;
     padding: 10px;
-    gap: 10px;
-   
+    gap: 10px;  
 }
-
 
 #signup-pregunta {
     padding: 10px;
-    text-align: center;
-
-    
+    text-align: center;  
 }
-
 
 #signup-image {
     width: 45%;
@@ -170,5 +46,4 @@
     pointer-events: none;
     bottom: 0;
     right: 0;
-
 }
