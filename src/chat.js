@@ -1,9 +1,11 @@
-import { getHTMLbyId } from "../app.js"
+import { getHTMLbyId, giveUserIconActions } from "../app.js"
 import { postMessageAPI, getChatsAPI, getChatMessagesAPI } from "../API_service.js"
 
 let currentUser = {}
 
+giveUserIconActions()
 displayOpenedChats()
+
 // addEventToSendMessageBtn()
 
 // window.addEventListener("keypress", (e) => {
