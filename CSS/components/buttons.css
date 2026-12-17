@@ -4,6 +4,8 @@
     background-color: var(--color-bg-light);
     border: var(--border-width) solid var(--color-green-dark);
     border-radius: var(--border-radius-medium);
+    
+    align-self: center;
 
     padding: var(--spacing-xl) var(--spacing-6xl);
     font-size: var(--font-size-xl);
