@@ -23,8 +23,8 @@ export async function newUserAPI (userData){
     
 }
 
-async function searchUserAPI (users) {
-    return await doGet("/search", users)
+export async function searchUserAPI (userInput) {
+    return await doGet(`/users/search/?username=${userInput}`)
 }
 
 export async function loginAPI (loginInfo) {
