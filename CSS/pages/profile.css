@@ -91,14 +91,14 @@ main {
 }
 
 /* Followers */
-#followers-section {
+#profile-content-section {
     display: flex;
     gap: var(--spacing-3xl);
     flex: 1;
     min-height: 0;
 }
 
-#followers-container {
+#profile-content-container {
     flex: 1;
     overflow-y: auto;
     scrollbar-width: none;
@@ -108,7 +108,7 @@ main {
     padding: 0 var(--spacing-3xl);
 }
 
-#followers-container::-webkit-scrollbar {
+#profile-content-container::-webkit-scrollbar {
     display: none;
 }
 
