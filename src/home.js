@@ -15,8 +15,7 @@ async function createPost() {
         ownerId: localStorage.getItem("userId"),
         postDate: Date.now(),
         content: {
-            imgUrl: "",
-            text: getHTMLbyId("new-post-input").value,
+            text: getHTMLbyId("new-post-input").value
         }
     }
 
