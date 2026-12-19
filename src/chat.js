@@ -1,9 +1,10 @@
-import { getHTMLbyId, giveUserIconActions } from "../app.js"
+import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl } from "../app.js"
 import { postMessageAPI, getChatsAPI, getChatMessagesAPI } from "../API_service.js"
 
 let currentUser = {}
 
 giveUserIconActions()
+setDynamicProfileUrl()
 displayOpenedChats()
 
 // addEventToSendMessageBtn()

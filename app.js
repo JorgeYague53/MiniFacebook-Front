@@ -17,3 +17,9 @@ function searchUsers(users) {
 
     });
 }
+
+export function setDynamicProfileUrl() {
+    let loggedUserId = localStorage.getItem("userId")
+    getHTMLbyId("my-profile-url").href = "profile.html?id=" + loggedUserId
+
+}

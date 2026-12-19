@@ -33,7 +33,7 @@
             </div>
 
             <ul class="dropdown-menu" id="user-actions-menu">
-                <li class="dropdown-menu-option"><a href="my-profile.html">My profile</a></li>
+                <li class="dropdown-menu-option"><a id="my-profile-url" href="profile.html">My profile</a></li>
                 <li class="dropdown-menu-option"><a href="">Log out</a></li>
             </ul>
         </div>
@@ -42,13 +42,19 @@
     <div id="background-grid"></div>
     <main>
         <aside id="user-profile-container">
-            <div class="user-img-container" id="profile-img-container">
-                <img id="profile-img" src="" alt="">
+            <div>
+                <div class="user-img-container" id="profile-img-container">
+                    <img id="profile-img" src="" alt="">
+                </div>
+                <div>
+                    <div>
+                        <h2 id="profile-name">Name</h2>
+                        <p id="profile-username">@username</p>
+                    </div>
+                    <p id="profile-bio">Bio goes here</p>
+                </div>
             </div>
-            <h2 id="profile-name">Name</h2>
-            <p id="profile-username">@username</p>
-            <p id="profile-bio">Bio goes here</p>
-            <a class="button-primary-lg" id="edit-profile-btn">Edit profile</a>
+            <!-- <a class="button-primary-lg" id="edit-profile-btn">Edit profile</a> -->
         </aside>
 
         <section id="my-profile-main">
@@ -66,7 +72,7 @@
 
             <div id="profile-content-section">
                 <div id="profile-content-container">
-                    
+
                 </div>
 
                 <div class="scrollbar">
@@ -83,7 +89,7 @@
 
     </footer>
     <script type="module" src="app.js"></script>
-    <script type="module" src="src/my-profile.js"></script>
+    <script type="module" src="src/profile.js"></script>
 </body>
 
 </html>

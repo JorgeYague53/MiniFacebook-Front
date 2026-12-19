@@ -1,7 +1,8 @@
 import { getUserByIdAPI, getLatestPostsAPI, createPostAPI } from "../API_service.js";
-import { giveUserIconActions, getHTMLbyId } from "../app.js";
+import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl } from "../app.js";
 
 giveUserIconActions()
+setDynamicProfileUrl()
 addEventToPostBtn()
 displayLatestPosts()
 
@@ -31,9 +32,9 @@ async function displayLatestPosts() {
         getHTMLbyId("posts-container").innerHTML += `
         <div class="post">
             <div class="user-info">
-                <div class="user-img-container">
+                <a href="profile.html?id=${user._id}" class="user-img-container">
                     <img src="${user.profilePhotoURL}" alt="">
-                </div>
+                </a>
                 <div class="user-text">
                     <p class="name">${user.name}</p>
                     <p class="username">@${user.username}</p>
