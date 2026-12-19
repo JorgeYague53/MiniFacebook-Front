@@ -2,7 +2,7 @@ import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl } from "../app.j
 import { getUserPostsAPI, getUserByIdAPI } from "../API_service.js";
 
 let user = {
-     _id: '6b258749b85a67a8bcfd29fa',
+    _id: '6b258749b85a67a8bcfd29fa',
     name: 'Daniel Martín',
     username: 'danielmartin',
     email: 'daniel@gmail.com',
@@ -13,10 +13,13 @@ let user = {
 let params = new URLSearchParams(window.location.search);
 let loggedUserId = localStorage.getItem("userId")
 let profileUserId = params.get("id");
+let selectedUserId = ""
+
+loggedUserId == profileUserId ? selectedUserId = loggedUserId : selectedUserId = profileUserId
 
 giveUserIconActions()
 setDynamicProfileUrl()
-displayUserProfileInfo()
+displayUserProfileInfo(selectedUserId)
 displayUserPosts()
 
 
@@ -48,25 +51,15 @@ displayUserPosts()
 //     await followUserAPI()
 // }
 
-async function displayUserProfileInfo() {
+async function displayUserProfileInfo(selectedUserId) {
 
-    if (loggedUserId == profileUserId) {
-        let loggedUserInfo = await getUserByIdAPI(loggedUserId)
-        getHTMLbyId("profile-img").src = loggedUserInfo.profilePhotoURL
-        getHTMLbyId("profile-name").innerText = loggedUserInfo.name
-        getHTMLbyId("profile-username").innerText += loggedUserInfo.username
-        getHTMLbyId("profile-bio").innerText = loggedUserInfo.bio
-        getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="edit-profile-btn">Edit profile</a>`
-    }
+    let selectedUserInfo = await getUserByIdAPI(selectedUserId)
 
-    if (loggedUserId != profileUserId) {
-        let userInfo = await getUserByIdAPI(profileUserId)
-        getHTMLbyId("profile-img").src = userInfo.profilePhotoURL
-        getHTMLbyId("profile-name").innerText = userInfo.name
-        getHTMLbyId("profile-username").innerText += userInfo.username
-        getHTMLbyId("profile-bio").innerText = userInfo.bio
-        getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="edit-profile-btn">Follow</a>`
-    }
+    getHTMLbyId("profile-img").src = selectedUserInfo.profilePhotoURL
+    getHTMLbyId("profile-name").innerText = selectedUserInfo.name
+    getHTMLbyId("profile-username").innerText += selectedUserInfo.username
+    getHTMLbyId("profile-bio").innerText = selectedUserInfo.bio
+    getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="edit-profile-btn">Edit profile</a>`
 }
 
 // async function displayUserPosts() {
