@@ -1,5 +1,5 @@
 import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js";
-import { getUserPostsAPI, getUserByIdAPI } from "../API_service.js";
+import { getUserPostsAPI, getUserByIdAPI, getUserFollowersAPI} from "../API_service.js";
 
 let user = {
     _id: '6b258749b85a67a8bcfd29fa',
@@ -24,9 +24,6 @@ setDynamicProfileUrl()
 displayUserProfileInfo()
 displayUserPosts()
 giveEventToTabsButtons()
-
-
-console.log(selectedUserInfo._id);
 
 // getHTMLbyId("search-input").addEventListener("input", async (event) => {
 //     let userInput = event.target.value
@@ -96,8 +93,24 @@ async function displayUserPosts() {
 }
 
 async function displayUserFollowers() {
-    updateTabButtonStates("followers-btn")
     getHTMLbyId("profile-content-container").innerHTML = ""
+    updateTabButtonStates("followers-btn")
+    let userFollowers = await getUserFollowersAPI(selectedUserId)
+    
+    
+    
+    userFollowers.forEach(follower => {
+        getHTMLbyId("profile-content-container").innerHTML += `
+        <div class="follower">
+            <div class="mini-user-img-container"><img src="" alt=""></div>
+            <div class="user-text">
+                <p class="username">@${follower}</p>
+                <p class="name">${follower}</p>
+            </div>
+            <a class="button-primary-md" href="#" id="follow-btn">Following</a>
+        </div>
+        `
+    })
 }
 
 async function displayUserFollowing() {
@@ -120,7 +133,7 @@ function updateTabButtonStates(clickedButtonId) {
 
 
 
-// async function fetchHTML(fileName) {
-//     let result = await fetch(fileName)
-//     return await result.text()
-// }
+async function fetchHTML(fileName) {
+    let result = await fetch(fileName)
+    return await result.text()
+}
