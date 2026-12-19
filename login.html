@@ -14,25 +14,35 @@
 </head>
 
 <body>
-    <header>
-        <div id="logo-container-login">
-            <h1>MiniFacebook</h1>
+    <header id="login-header">
+       
+        <h1>Mini Facebook</h1>
+        
+    </header>
+   <main>
+        <div id="login-form">
+
+                <p id="login-form-header">Welcome back to Mini Facebook</p>
+                             
+                    <div id="login-form-labelsInputs">
+                        <label>Username or email
+                        <input type="text" id="username" placeholder= "Username or maria@example.com" /> 
+                        </label>
+                        <label>Password  <!--<a href="">Forgot your password</a>-->
+                        <input type="password" id="password" placeholder="Introduce your password"/> 
+                        </label>
+                                             
+                        <a class="button-primary-lg" id="login" >Log in</a>
+                        
+                    </div>
+                                      
+
+                <p id="login-pregunta">¿Ya tienes cuenta? <a href="login.html" id="login-a">Log in here</a></p> 
         </div>
-    </header> 
-    <main>
-        <div id="login-form">            
-            <label>Email or username
-                <input type="text" id="loginIndentifierInput" /> 
-            </label>
-            <label>Password 
-                <input type="password" id="password-input" /> 
-            </label>
-            <p>-</p>
-            <a class="button-primary-lg" type="button" id="login-button">Log in</a>  
-        </div>
-    </main>
-    <footer>
-    </footer>            
+
+        <img id="login-image" src="images/login-bg.png" />
+
+    </main>           
     <script type="module" src="src/login.js"></script>
 
 </body>
