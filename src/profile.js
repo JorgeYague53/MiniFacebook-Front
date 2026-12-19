@@ -54,7 +54,7 @@ async function displayUserProfileInfo() {
         let loggedUserInfo = await getUserByIdAPI(loggedUserId)
         getHTMLbyId("profile-img").src = loggedUserInfo.profilePhotoURL
         getHTMLbyId("profile-name").innerText = loggedUserInfo.name
-        getHTMLbyId("profile-username").innerText = loggedUserInfo.username
+        getHTMLbyId("profile-username").innerText += loggedUserInfo.username
         getHTMLbyId("profile-bio").innerText = loggedUserInfo.bio
         getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="edit-profile-btn">Edit profile</a>`
     }
@@ -63,7 +63,7 @@ async function displayUserProfileInfo() {
         let userInfo = await getUserByIdAPI(profileUserId)
         getHTMLbyId("profile-img").src = userInfo.profilePhotoURL
         getHTMLbyId("profile-name").innerText = userInfo.name
-        getHTMLbyId("profile-username").innerText = userInfo.username
+        getHTMLbyId("profile-username").innerText += userInfo.username
         getHTMLbyId("profile-bio").innerText = userInfo.bio
         getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="edit-profile-btn">Follow</a>`
     }
