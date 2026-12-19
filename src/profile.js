@@ -22,6 +22,7 @@ giveUserIconActions()
 setDynamicProfileUrl()
 displayUserProfileInfo()
 displayUserPosts()
+giveEventToTabsButtons()
 
 
 console.log(selectedUserInfo._id);
@@ -70,6 +71,7 @@ async function displayUserProfileInfo() {
 }
 
 async function displayUserPosts() {
+    updateTabButtonStates("posts-btn")
     let postsFromDB = await getUserPostsAPI(selectedUserInfo._id)
 
     postsFromDB.forEach((post) => {
@@ -90,6 +92,29 @@ async function displayUserPosts() {
         </div>
         `
     });
+}
+
+async function displayUserFollowers() {
+    updateTabButtonStates("followers-btn")
+    getHTMLbyId("profile-content-container").innerHTML = ""
+}
+
+async function displayUserFollowing() {
+    updateTabButtonStates("following-btn")
+    getHTMLbyId("profile-content-container").innerHTML = ""
+}
+
+function giveEventToTabsButtons(){
+    getHTMLbyId("posts-btn").addEventListener("click", displayUserPosts)
+    getHTMLbyId("followers-btn").addEventListener("click", displayUserFollowers)
+    getHTMLbyId("following-btn").addEventListener("click", displayUserFollowing)
+}
+
+function updateTabButtonStates(clickedButtonId) {
+    getHTMLbyId("posts-btn").classList.remove("clicked")
+    getHTMLbyId("followers-btn").classList.remove("clicked")
+    getHTMLbyId("following-btn").classList.remove("clicked")
+    getHTMLbyId(clickedButtonId).classList.add("clicked")
 }
 
 
