@@ -16,12 +16,15 @@ let profileUserId = params.get("id");
 let selectedUserId = ""
 
 loggedUserId == profileUserId ? selectedUserId = loggedUserId : selectedUserId = profileUserId
+let selectedUserInfo = await getUserByIdAPI(selectedUserId)
 
 giveUserIconActions()
 setDynamicProfileUrl()
-displayUserProfileInfo(selectedUserId)
+displayUserProfileInfo()
 displayUserPosts()
 
+
+console.log(selectedUserInfo._id);
 
 // getHTMLbyId("search-input").addEventListener("input", async (event) => {
 //     let userInput = event.target.value
@@ -51,10 +54,7 @@ displayUserPosts()
 //     await followUserAPI()
 // }
 
-async function displayUserProfileInfo(selectedUserId) {
-
-    let selectedUserInfo = await getUserByIdAPI(selectedUserId)
-
+async function displayUserProfileInfo() {
     getHTMLbyId("profile-img").src = selectedUserInfo.profilePhotoURL
     getHTMLbyId("profile-name").innerText = selectedUserInfo.name
     getHTMLbyId("profile-username").innerText += selectedUserInfo.username
@@ -62,32 +62,28 @@ async function displayUserProfileInfo(selectedUserId) {
     getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="edit-profile-btn">Edit profile</a>`
 }
 
-// async function displayUserPosts() {
+async function displayUserPosts() {
+    let postsFromDB = await getUserPostsAPI(selectedUserInfo._id)
 
-//     let currentUser = await getUserByIdAPI(localStorage.getItem("userId"))
-//     let postsFromDB = await getUserPostsAPI(localStorage.getItem("userId"))
-
-//     console.log(postsFromDB);
-
-//     postsFromDB.forEach((post) => {
-//         getHTMLbyId("profile-content-container").innerHTML += `
-//         <div class="post">
-//             <div class="user-info">
-//                 <div class="user-img-container">
-//                     <img src="${currentUser.profilePhotoURL}" alt="">
-//                 </div>
-//                 <div class="user-text">
-//                     <p class="name">${currentUser.name}</p>
-//                     <p class="username">@${currentUser.username}</p>
-//                 </div>
-//             </div>
-//             <div class="post-content">
-//                 <p>${post.content.text}</p>
-//             </div>
-//         </div>
-//         `
-//     });
-// }
+    postsFromDB.forEach((post) => {
+        getHTMLbyId("profile-content-container").innerHTML += `
+        <div class="post">
+            <div class="user-info">
+                <div class="user-img-container">
+                    <img src="${selectedUserInfo.profilePhotoURL}" alt="">
+                </div>
+                <div class="user-text">
+                    <p class="name">${selectedUserInfo.name}</p>
+                    <p class="username">@${selectedUserInfo.username}</p>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>${post.content.text}</p>
+            </div>
+        </div>
+        `
+    });
+}
 
 
 
