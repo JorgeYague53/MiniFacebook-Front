@@ -1,8 +1,9 @@
-import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl } from "../app.js"
-import { postMessageAPI, getChatsAPI, getChatMessagesAPI } from "../API_service.js"
+import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg} from "../app.js"
+import { postMessageAPI, getChatsAPI, getChatMessagesAPI,  } from "../API_service.js"
 
 let currentUser = {}
 
+displayLoggedUserImg()
 giveUserIconActions()
 setDynamicProfileUrl()
 displayOpenedChats()

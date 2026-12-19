@@ -1,4 +1,4 @@
-import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl } from "../app.js";
+import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js";
 import { getUserPostsAPI, getUserByIdAPI } from "../API_service.js";
 
 let user = {
@@ -18,6 +18,7 @@ let selectedUserId = ""
 loggedUserId == profileUserId ? selectedUserId = loggedUserId : selectedUserId = profileUserId
 let selectedUserInfo = await getUserByIdAPI(selectedUserId)
 
+displayLoggedUserImg()
 giveUserIconActions()
 setDynamicProfileUrl()
 displayUserProfileInfo()

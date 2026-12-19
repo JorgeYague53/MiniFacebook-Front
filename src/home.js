@@ -1,6 +1,7 @@
 import { getUserByIdAPI, getLatestPostsAPI, createPostAPI } from "../API_service.js";
-import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl } from "../app.js";
+import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js";
 
+displayLoggedUserImg()
 giveUserIconActions()
 setDynamicProfileUrl()
 addEventToPostBtn()
