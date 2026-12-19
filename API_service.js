@@ -31,10 +31,6 @@ export async function loginAPI (loginInfo) {
     return await doPost("/account/log-in", loginInfo)
 }
 
-async function searchFollowersAPI (followers) {
-    return await doPost("/followers", followers)
-}
-
 export async function createPostAPI(postInfo) {
     return await doPost("/posts/create", postInfo) 
 }
@@ -61,6 +57,10 @@ export async function getChatMessagesAPI(user1, user2) {
 
 export async function getUserPostsAPI(userId) {
     return await doGet(`/posts?userId=${userId}`)
+}
+
+export async function getUserFollowersAPI(userId) {
+    return await doGet(`/users/followers?id=${userId}`)
 }
 
 // export async function followUserAPI(followInfo) {
