@@ -59,7 +59,14 @@ async function displayUserProfileInfo() {
     getHTMLbyId("profile-name").innerText = selectedUserInfo.name
     getHTMLbyId("profile-username").innerText += selectedUserInfo.username
     getHTMLbyId("profile-bio").innerText = selectedUserInfo.bio
-    getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="edit-profile-btn">Edit profile</a>`
+
+    if (selectedUserId == loggedUserId) {
+        getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="edit-profile-btn">Edit profile</a>`
+    }
+
+    if (selectedUserId != loggedUserId) {
+        getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="follow-profile-btn">Follow</a>`
+    }
 }
 
 async function displayUserPosts() {
