@@ -10,7 +10,8 @@
     <!-- <link rel="stylesheet" href="CSS/components/search-bar.css"> -->
     <link rel="stylesheet" href="CSS/global.css">
     <link rel="stylesheet" href="CSS/components/header.css">
-    <link rel="stylesheet" href="CSS/home.css">
+    <!-- Traer los estilos de los posts de home.css a profile.css -->
+    <!-- <link rel="stylesheet" href="CSS/home.css"> -->
     <link rel="stylesheet" href="CSS/profile.css">
 
 </head>
@@ -42,12 +43,12 @@
     <div id="background-grid"></div>
     <main>
         <aside id="user-profile-container">
-            <div>
+            <div id="user-profile-info">
                 <div class="user-img-container" id="profile-img-container">
                     <img id="profile-img" src="" alt="">
                 </div>
-                <div>
-                    <div>
+                <div id="text-container">
+                    <div id="identification-container">
                         <h2 id="profile-name">Name</h2>
                         <p id="profile-username">@username</p>
                     </div>
@@ -59,10 +60,11 @@
 
         <section id="my-profile-main">
             <nav id="profile-tabs">
-                <ul id="menu"></ul>
-                <li class="button-secondary-md clicked"><a href="#">Posts</a></li>
-                <li class="button-secondary-md "><a href="#">Followers</a></li>
-                <li class="button-secondary-md"><a href="#">Following</a></li>
+                <ul id="tabs-menu">
+                    <li class="button-secondary-md clicked"><a href="#">Posts</a></li>
+                    <li class="button-secondary-md "><a href="#">Followers</a></li>
+                    <li class="button-secondary-md"><a href="#">Following</a></li>
+                </ul>
             </nav>
 
             <!-- <div id="search-bar">

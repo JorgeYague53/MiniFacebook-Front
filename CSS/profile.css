@@ -1,96 +1,100 @@
+body {
+    margin: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
 main {
-    display: grid;
-    grid-template-columns: 30% 70%;
-    grid-template-rows: minmax(0, 1fr);
-    height: calc(100vh - var(--header-height, 80px));
+    display: flex;
     width: 100%;
-    padding: var(--spacing-none);
+    flex: 1;
+    min-height: 0;
 }
 
 #user-profile-container {
-    min-width: 0;
     min-height: 0;
-    padding: var(--spacing-8xl);
-    background-color: var(--color-bg-light);
-    border-right: var(--border-width) solid var(--color-green-dark);
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--spacing-xl);
+    align-items: left;
+    width: 30%;
+    padding: var(--spacing-9xl);
+    background-color: var(--color-bg-light);
+    border-right: var(--border-width) solid var(--color-green-dark);
+    gap: var(--spacing-7xl);
 }
 
-/* Avatars (circle) */
-#user-img-container,
-#profile-img-container,
-.mini-user-img-container,
-.follower .user-img-container {
-    height: auto;
-    aspect-ratio: 1;
-    border: var(--border-width) solid var(--color-green-dark);
-    border-radius: var(--border-radius-full);
-    overflow: hidden;
-    flex-shrink: 0;
-}
-
-#user-img-container {
-    width: min(100px, 100%);
-    margin-bottom: var(--spacing-5xl);
-}
-
-#profile-img-container {
-    width: min(200px, 100%);
-    margin-bottom: var(--spacing-5xl);
-}
-
-.mini-user-img-container,
-.follower .user-img-container {
-    width: min(40px, 100%);
-}
-
-#profile-img-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-#profile-name {
-    color: var(--color-pink-dark);
-}
-
-#profile-username {
-    color: var(--color-pink-medium);
-}
-
-#profile-bio {
-    margin: var(--spacing-xl) 0 var(--spacing-5xl);
-}
-
-#my-profile-main {
-    min-width: 0;
-    min-height: 0;
-    padding: var(--spacing-6xl) var(--spacing-7xl);
+#user-profile-info {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-3xl);
 }
 
-/* Tabs */
+#text-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4xl);
+}
+
+#identification-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing--2);
+}
+
+#profile-img-container {
+    max-width: 190px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+#profile-name {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-pink-dark);
+    line-height: 100%;
+}
+
+#profile-username {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-pink-medium);
+}
+
+#profile-bio {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-regular);
+}
+
+#edit-profile-btn,
+#follow-profile-btn {
+    width: max-content;
+}
+
+#my-profile-main {
+    width: 70%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-6xl);
+    gap: var(--spacing-3xl);
+}
+
 #profile-tabs {
-    display: inline-flex;
-    align-self: flex-start;
-    gap: var(--spacing-md);
+    width: max-content;
     padding: var(--spacing-xs);
     border: var(--border-width) solid var(--color-green-dark);
     background: var(--color-bg-light);
     border-radius: var(--border-radius-medium);
 }
 
-
-#search-bar input::placeholder {
-    color: var(--color-green-semilight);
+#tabs-menu {
+    display: inline-flex;
+    gap: var(--spacing-3xl);
 }
 
-/* Followers */
+
 #profile-content-section {
     display: flex;
     gap: var(--spacing-3xl);
@@ -111,6 +115,12 @@ main {
 #profile-content-container::-webkit-scrollbar {
     display: none;
 }
+
+
+/* Posts */
+
+
+/* Followers */
 
 .follower {
     display: flex;
