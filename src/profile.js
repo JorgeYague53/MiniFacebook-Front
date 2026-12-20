@@ -1,5 +1,5 @@
 import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js";
-import { getUserPostsAPI, getUserByIdAPI, getUserFollowersAPI} from "../API_service.js";
+import { getUserPostsAPI, getUserByIdAPI, getUserFollowersAPI } from "../API_service.js";
 
 let params = new URLSearchParams(window.location.search);
 let loggedUserId = localStorage.getItem("userId")
@@ -61,7 +61,7 @@ async function displayUserProfileInfo() {
 
 async function displayUserPosts() {
     getHTMLbyId("profile-content-container").innerHTML = ""
-    updateTabButtonStates("posts-btn")
+    updateTabButtonState("posts-btn")
     let postsFromDB = await getUserPostsAPI(selectedUserInfo._id)
 
     postsFromDB.forEach((post) => {
@@ -84,56 +84,70 @@ async function displayUserPosts() {
     });
 }
 
+
 async function displayUserFollowers() {
     getHTMLbyId("profile-content-container").innerHTML = ""
-    updateTabButtonStates("followers-btn")
+    updateTabButtonState("followers-btn")
+
     let userFollowers = await getUserFollowersAPI(selectedUserId)
-    
-    
-    
-    userFollowers.forEach(async follower => {
+
+    for (const follower of userFollowers) {
         let followerUserInfo
+
         if (follower.user1Id == selectedUserId) {
-            followerUserInfo =  await getUserByIdAPI(follower.user2Id)
+            followerUserInfo = await getUserByIdAPI(follower.user2Id)
         }
 
         if (follower.user2Id == selectedUserId) {
-            followerUserInfo =  await getUserByIdAPI(follower.user1Id)
+            followerUserInfo = await getUserByIdAPI(follower.user1Id)
         }
 
-        console.log(followerUserInfo);
-        
-
         getHTMLbyId("profile-content-container").innerHTML += `
-        <div class="follower">
-            <div class="user-info">
-                <div class="user-img-container">
-                    <img src="${followerUserInfo.profilePhotoURL}" alt="">
+            <div class="follower">
+                <div class="user-info">
+                    <div class="user-img-container">
+                        <img src="${followerUserInfo.profilePhotoURL}" alt="">
+                    </div>
+                    <div class="user-text">
+                        <p class="username">${followerUserInfo.username}</p>
+                        <p class="name">${followerUserInfo.name}</p>
+                    </div>
                 </div>
-                <!-- <div class="mini-user-img-container"><img src="" alt=""></div> -->
-                <div class="user-text">
-                    <p class="username">${followerUserInfo.username}</p>
-                    <p class="name">${followerUserInfo.name}</p>
-                </div>
+                <a class="button-primary-md follow-btn">Provisional (Hay que actualizar segun la userinfo)</a>
             </div>
-            <a class="button-primary-md" href="#" id="follow-btn">Following</a>
-        </div>
         `
-    })
+    }  
 }
+
+
+
 
 async function displayUserFollowing() {
-    updateTabButtonStates("following-btn")
+    updateTabButtonState("following-btn")
     getHTMLbyId("profile-content-container").innerHTML = ""
+
+
+    // if (selectedUserId == loggedUserId) {
+    //     document.querySelectorAll(".follow-btn").forEach(btn => {
+    //         btn.classList.add("clicked")
+    //         btn.innerText = "Following"
+    //     })
+    // }
+
+    // if (selectedUserId != loggedUserId) {
+    //     document.querySelectorAll(".follow-btn").forEach(btn => {
+    //         btn.innerText = "Follow"
+    //     })
+    // }
 }
 
-function giveEventToTabsButtons(){
+function giveEventToTabsButtons() {
     getHTMLbyId("posts-btn").addEventListener("click", displayUserPosts)
     getHTMLbyId("followers-btn").addEventListener("click", displayUserFollowers)
     getHTMLbyId("following-btn").addEventListener("click", displayUserFollowing)
 }
 
-function updateTabButtonStates(clickedButtonId) {
+function updateTabButtonState(clickedButtonId) {
     getHTMLbyId("posts-btn").classList.remove("clicked")
     getHTMLbyId("followers-btn").classList.remove("clicked")
     getHTMLbyId("following-btn").classList.remove("clicked")
