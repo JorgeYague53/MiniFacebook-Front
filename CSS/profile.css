@@ -135,15 +135,23 @@ main {
 .follower {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--spacing-3xl);
-    padding: var(--spacing-xl) 0;
+    padding: var(--spacing-md) var(--spacing-5xl);
     border-bottom: var(--border-width) solid var(--color-green-dark);
 }
 
-.follower .user-text {
-    flex: 1;
+.follower .user-info {
+    display: flex;
 }
 
-.follower .user-text p {
-    margin: 0;
+.follower .name {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-green-semilight);
+}
+
+.follower .username {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
 }

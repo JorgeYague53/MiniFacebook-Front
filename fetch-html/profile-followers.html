@@ -1,8 +1,13 @@
 <div class="follower">
-    <div class="mini-user-img-container"><img src="" alt=""></div>
-    <div class="user-text">
-        <p class="username">@username</p>
-        <p class="name">Name</p>
+    <div class="user-info">
+        <div class="user-img-container">
+            <img src="${followerUserInfo.profilePhotoURL}" alt="">
+        </div>
+        <!-- <div class="mini-user-img-container"><img src="" alt=""></div> -->
+        <div class="user-text">
+            <p class="username">@${followerUserInfo.username}</p>
+            <p class="name">${followerUserInfo.name}</p>
+        </div>
     </div>
     <a class="button-primary-md" href="#" id="follow-btn">Following</a>
 </div>

@@ -60,6 +60,7 @@ async function displayUserProfileInfo() {
 }
 
 async function displayUserPosts() {
+    getHTMLbyId("profile-content-container").innerHTML = ""
     updateTabButtonStates("posts-btn")
     let postsFromDB = await getUserPostsAPI(selectedUserInfo._id)
 
@@ -105,13 +106,15 @@ async function displayUserFollowers() {
 
         getHTMLbyId("profile-content-container").innerHTML += `
         <div class="follower">
-            <div class="user-img-container">
-                <img src="${followerUserInfo.profilePhotoURL}" alt="">
-            </div>
-            <div class="mini-user-img-container"><img src="" alt=""></div>
-            <div class="user-text">
-                <p class="username">@${followerUserInfo.username}</p>
-                <p class="name">${followerUserInfo.name}</p>
+            <div class="user-info">
+                <div class="user-img-container">
+                    <img src="${followerUserInfo.profilePhotoURL}" alt="">
+                </div>
+                <!-- <div class="mini-user-img-container"><img src="" alt=""></div> -->
+                <div class="user-text">
+                    <p class="username">${followerUserInfo.username}</p>
+                    <p class="name">${followerUserInfo.name}</p>
+                </div>
             </div>
             <a class="button-primary-md" href="#" id="follow-btn">Following</a>
         </div>
