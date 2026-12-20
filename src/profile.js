@@ -1,15 +1,6 @@
 import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js";
 import { getUserPostsAPI, getUserByIdAPI, getUserFollowersAPI} from "../API_service.js";
 
-let user = {
-    _id: '6b258749b85a67a8bcfd29fa',
-    name: 'Daniel Martín',
-    username: 'danielmartin',
-    email: 'daniel@gmail.com',
-    password: '$2b$10$j2EiNRz4P2aTVUKOuJ.HXe/fn/5PdMYLAzUHc62EtKihsqXzZ8Ixy',
-    profilePhotoURL: 'https://i.pravatar.cc/150?img=12'
-}
-
 let params = new URLSearchParams(window.location.search);
 let loggedUserId = localStorage.getItem("userId")
 let profileUserId = params.get("id");
@@ -99,13 +90,28 @@ async function displayUserFollowers() {
     
     
     
-    userFollowers.forEach(follower => {
+    userFollowers.forEach(async follower => {
+        let followerUserInfo
+        if (follower.user1Id == selectedUserId) {
+            followerUserInfo =  await getUserByIdAPI(follower.user2Id)
+        }
+
+        if (follower.user2Id == selectedUserId) {
+            followerUserInfo =  await getUserByIdAPI(follower.user1Id)
+        }
+
+        console.log(followerUserInfo);
+        
+
         getHTMLbyId("profile-content-container").innerHTML += `
         <div class="follower">
+            <div class="user-img-container">
+                <img src="${followerUserInfo.profilePhotoURL}" alt="">
+            </div>
             <div class="mini-user-img-container"><img src="" alt=""></div>
             <div class="user-text">
-                <p class="username">@${follower}</p>
-                <p class="name">${follower}</p>
+                <p class="username">@${followerUserInfo.username}</p>
+                <p class="name">${followerUserInfo.name}</p>
             </div>
             <a class="button-primary-md" href="#" id="follow-btn">Following</a>
         </div>
