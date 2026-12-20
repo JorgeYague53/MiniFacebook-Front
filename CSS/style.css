@@ -251,7 +251,8 @@
 
 
 #login-a {
-   color: var(--color-green-medium);
+   text-align: center;
+   color: var(--color-pink-medium);
    text-decoration: underline;
 }
 
