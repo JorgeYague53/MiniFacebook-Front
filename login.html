@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,33 +8,50 @@
     <title>MiniFacebook</title>
     <link rel="stylesheet" href="CSS/components/buttons.css">
     <link rel="stylesheet" href="CSS/global.css">
-    <link rel="stylesheet" href="CSS/components/header.css">  
+    <link rel="stylesheet" href="CSS/components/header.css">
+    <link rel="stylesheet" href="CSS/account.css">
 
 
 </head>
 
 <body>
-    <header>
-        <div id="logo-container-login">
-            <h1>MiniFacebook</h1>
-        </div>
-    </header> 
+    <header id="account-header">
+       
+        <h1>Mini Facebook</h1>
+        
+    </header>
     <main>
-        <div id="login-form">            
-            <label>Email or username
-                <input type="text" id="loginIndentifierInput" /> 
-            </label>
-            <label>Password 
-                <input type="password" id="password-input" /> 
-            </label>
-            <p>-</p>
-            <a class="button-primary-lg" type="button" id="login-button">Log in</a>  
-        </div>
-    </main>
-    <footer>
-    </footer>            
-    <script type="module" src="src/login.js"></script>
+        <div id="login-form" class="account-form">
 
+                <p id="login-form-header" class="account-form-header">Log in to Mini Facebook</p>
+                             
+                    <div id="account-form-labelsInputs" >
+                        <div id = "account-formexcept-signup-button">
+                            <div> 
+                                <label>Username or email
+                        <input type="text" id="login-input" placeholder= "Username or maria@example.com" /> 
+                        </label>
+                            </div>
+                            <div> 
+                                 <label>Password  
+                        <input type="password" id="password-input" placeholder="Introduce your password"/> 
+                        </label>
+                            </div>
+                        </div>
+                        
+                        <a class="button-primary-lg" id="login-button" >Log in</a>
+                        
+                    </div>
+                                      
+
+                <p id="account-pregunta">¿Ya tienes cuenta? <a href="login.html" id="login-a">Log in here</a></p> 
+        </div>
+
+        <img id="login-image" src="images/login-bg.png" />
+
+    </main>
+          
+    <script type="module" src="src/login.js"></script>
 </body>
 
 </html>

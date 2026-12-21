@@ -10,10 +10,6 @@ header {
     flex-shrink: 0;
 }
 
-#signup-header { 
-    justify-content: center;
-}
-
 #menu {
     display: flex;
     gap: var(--spacing-7xl);

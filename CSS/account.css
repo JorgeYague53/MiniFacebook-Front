@@ -1,0 +1,89 @@
+#account-header { 
+    justify-content: center;
+
+}
+.account-form { 
+    width: 463px;;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px; 
+    border-radius: 4px;
+    padding-bottom: 10px;
+    margin-top:  40px; 
+    position: fixed;
+    border: 2px solid  var(--color-green-dark);
+    background-color: var(--color-bg-light);
+}
+.account-form-header{
+    color: var(--color-bg-light);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-regular);
+    padding: 10px; 
+}
+#login-form {
+    margin-left:  50%; 
+}
+#login-form-header {
+    border-bottom: 2px solid var(--color-green-dark);
+    background-color: var(--color-green-medium);
+}
+#signup-form {
+    margin-left:  20%; 
+}
+#signup-form-header {
+    border-bottom: 2px solid var(--color-green-dark);
+    background-color: var(--color-pink-medium);
+}
+
+#account-form-labelsInputs {
+   
+    display: flex; 
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+   align-items: center;
+}
+
+
+#account-pregunta {
+    padding: 10px;
+    text-align: center;
+
+    
+}
+
+
+#signup-image {
+    width: 68%;
+    position: fixed;
+    pointer-events: none;
+    bottom: 0;
+    right: 0;
+
+}
+#login-image {
+    width: 68%;
+    position: fixed;
+    pointer-events: none;
+    bottom: 0;
+    left: 0;
+
+}
+
+#signup-a {
+   color: var(--color-pink-medium);
+   text-decoration: underline;
+}
+#login-a {
+   color: var(--color-green-medium);
+   text-decoration: underline;
+}
+#account-button {
+    width: max-content;
+}
+
+
+#account-formexcept-signup-button {
+    width: 100%;
+}

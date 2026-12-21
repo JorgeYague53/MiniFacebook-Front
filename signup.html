@@ -8,42 +8,57 @@
     <link rel="stylesheet" href="CSS/components/buttons.css">
     <link rel="stylesheet" href="CSS/global.css">
     <link rel="stylesheet" href="CSS/components/header.css">
-    <link rel="stylesheet" href="CSS/signup.css">
+    <link rel="stylesheet" href="CSS/account.css">
 
 
 </head>
 
 <body>
-    <header id="signup-header">
+    <header id="account-header">
        
         <h1>Mini Facebook</h1>
         
     </header>
     <main>
-        <div id="signup-form">
+        <div id="signup-form" class="account-form">
 
-                <p id="signup-form-header">Sign up on MiniFacebook</p>
+                <p id="signup-form-header" class="account-form-header">Sign up on Mini Facebook</p>
                              
-                    <div id="signup-form-labelsInputs">
-                        <label>Username
-                        <input type="text" id="username" placeholder="Introduce your username" /> 
-                        </label>
-                        <label>Email 
-                        <input type="text" id="email" placeholder="Introduce your email" /> 
-                        </label>
-                        <label>Password
-                        <input type="password" id="password" placeholder="Introduce a password"/> 
-                        </label>
-                        <label>Confirm password
-                        <input type="password" id="confirmpassword" placeholder="Confirm your password"/> 
-                        </label>
+                    <div id="account-form-labelsInputs" >
+                        <div id = "account-formexcept-signup-button">
+                            <div> 
+                                <label>Username
+                                <input type="text" id="username" placeholder="Introduce your username" /> 
+                                </label>
+                            </div>
+                            <div> 
+                                <label>Name
+                                <input type="text" id="name" placeholder="Introduce your name" /> 
+                                </label>
+                            </div>
+                            <div> 
+                                <label>Email 
+                                <input type="text" id="email" placeholder="Introduce your email" /> 
+                                </label>
+                            </div>
+                            <div> 
+                                <label>Password
+                                <input type="password" id="password" placeholder="Introduce a password"/> 
+                                </label>
+                            </div>
+                            <div> 
+                                <label>Confirm password
+                                <input type="password" id="confirmpassword" placeholder="Confirm your password"/> 
+                                </label>
+                            </div>
+                        </div>
                         
-                        <a class="button-primary-lg" id="signUp" >Sign up</a>
+                        <a class="button-primary-lg" id="signup-button" >Sign up</a>
                         
                     </div>
                                       
 
-                <p id="signup-pregunta">¿Ya tienes cuenta? <a href="login.html">Log in here</a></p> 
+                <p id="account-pregunta">¿Ya tienes cuenta? <a href="login.html" id="signup-a">Log in here</a></p> 
         </div>
 
         <img id="signup-image" src="images/singup-bg.png" />

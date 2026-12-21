@@ -1,5 +1,6 @@
 const URL = "http://localhost:3000"
 
+//Funciones basicas de peticioón y envío.
 async function doGet (endpoint) {
     let result = await fetch(URL+endpoint)
     return await result.json()
@@ -18,8 +19,10 @@ async function doPost (endpoint, body) {
     return await result.json()
 }
 
+//funciones basicas de la app
+
 export async function newUserAPI (userData){
-    return await doPost("/account/new", userData)
+    return await doPost("/account/sign-up", userData)
     
 }
 
