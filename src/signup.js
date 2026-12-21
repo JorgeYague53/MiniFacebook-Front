@@ -22,7 +22,7 @@ async function signup () {
 
           if (signupResult.acknowledged=== true) {
             alert ("Usuario registrado correctamente")
-            window.location.href="index.html"
+            window.location.href="login.html"
             } else {
                 alert("El registro no se ha podido ejecutar")
              }  

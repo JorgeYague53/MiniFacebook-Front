@@ -16,6 +16,7 @@ console.log(loginResult)
         // localStorage.setItem("userUsername", loginResult.user.username)
         // localStorage.setItem("userEmail", loginResult.user.email)
         alert(loginResult.user.username + ": Correct log in")
+        window.location.href = "index.html"
 
     } else {
         alert("Todo mal")
