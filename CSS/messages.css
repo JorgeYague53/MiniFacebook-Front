@@ -4,7 +4,6 @@ body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-
 }
 
 #background-grid {
@@ -34,10 +33,23 @@ main {
 #contacts-list {
     display: flex;
     flex-direction: column;
-    gap: var();
     background-color: var(--color-bg-light);
     width: 100%;
-    
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#contacts-list::-webkit-scrollbar {
+    display: none;
+}
+
+.contact {
+    border-bottom: var(--border-width) solid var(--color-green-dark);
+}
+
+.contact .user-info, .contact:last-child   {
+    border: 0;
 }
 
 #chat-section {
@@ -47,15 +59,13 @@ main {
     flex-direction: column;
 }
 
-
-
 .user-info {
     background-color: var(--color-bg-light);
     border-bottom: var(--border-width) solid var(--color-green-dark);
     padding: var(--spacing-2xl) var(--spacing-3xl);
 }
 
-.user-text{
+.user-text {
     width: 100%;
 }
 
@@ -73,39 +83,40 @@ main {
     font-size: var(--font-size-xs);
 }
 
-.date, .username {
+.date,
+.username {
     color: var(--color-green-medium);
 }
-
-
 
 #messages-section {
     display: flex;
     flex: 1;
     min-height: 0;
     justify-content: space-between;
-    
 }
 
 #messages-container {
     padding: var(--spacing-3xl);
     flex: 1;
     min-height: 0;
-    overflow-y: auto;
-    scrollbar-width: none; 
-    -ms-overflow-style: none; 
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-3xl);
+    gap: var(--spacing-md);
+    overflow-y: auto;
+}
+
+#messages-container > :first-child {
+    margin-top: auto;
 }
 
 #messages-container::-webkit-scrollbar {
-  display: none;
+    display: none;
 }
 
 .message {
     border-radius: var(--border-radius-medium);
-    padding: var(--spacing-3xl);
+    padding: var(--spacing-xs);
+    padding-bottom: var(--spacing-xs);
     display: flex;
     flex-direction: column;
     align-items: end;
@@ -113,7 +124,11 @@ main {
     width: max-content;
 }
 
-.own-messages-container, .contact-messages-container{
+.message-text {
+    padding: var(--spacing-md);
+}
+
+/* .own-messages-container, .contact-messages-container{
     display: flex;
     flex-direction: column;
     gap: var(--spacing-md);
@@ -122,26 +137,29 @@ main {
 
 .own-messages-container {
     align-items: end;
+} */
+
+.right-align {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
 }
 
 .contact-message {
     background-color: var(--color-bg-light);
-        border: var(--border-width) solid var(--color-green-dark);
-
+    border: var(--border-width) solid var(--color-green-dark);
 }
 
-.own-message{
+.own-message {
     background-color: var(--color-pink-light);
     border: var(--border-width) solid var(--color-pink-medium);
-
-
 }
 
 #send-message-section {
     background-color: var(--color-bg-light);
     border-top: var(--border-width) solid var(--color-green-dark);
-    padding: var(--spacing-xl);
-    padding-bottom: var(--spacing-3xl);
+    padding:var(--spacing-3xl);
+    padding-top: var(--spacing-xl);
 }
 
 #message-input-container {
@@ -154,7 +172,6 @@ main {
     box-shadow: var(--shadow-hard-green);
     border-radius: var(--border-radius-medium);
     padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-xl);
-
 }
 
 #message-input {

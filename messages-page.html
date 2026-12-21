@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniFacebook - Messages</title>
+    <link rel="stylesheet" href="CSS/components/buttons.css">
+    <link rel="stylesheet" href="CSS/components/scrollbar.css">
+    <link rel="stylesheet" href="CSS/global.css">
+    <link rel="stylesheet" href="CSS/components/header.css">
+    <link rel="stylesheet" href="CSS/messages.css">
+
+</head>
+
+<body>
+    <header>
+        <div id="logo-container">
+            <h1>MiniFacebook</h1>
+        </div>
+        <nav>
+            <ul id="menu">
+                <li class="button-secondary-lg"><a href="index.html">Home</a></li>
+                <li class="button-secondary-lg clicked"><a href="messages-page.html">Messages</a></li>
+                <li class="button-secondary-lg"><a href="people.html">People</a></li>
+            </ul>
+        </nav>
+        <div id="user-menu-container">
+            <div class="user-img-container" id="logged-user-img-container">
+                <img id="logged-user-img" src="" alt="">
+            </div>
+
+            <ul class="dropdown-menu" id="user-actions-menu">
+                <li class="dropdown-menu-option"><a id="my-profile-url" href="profile.html">My profile</a></li>
+                <li class="dropdown-menu-option"><a href="">Log out</a></li>
+            </ul>
+        </div>
+
+    </header>
+    <div id="background-grid"></div>
+
+    <main>
+        <div id="messages-page-container">
+            <div id="contacts-section">
+                <div id="contacts-list">
+                    
+                </div>
+
+                <div class="scrollbar">
+                    <div class="scroll-btn" id="scroll-up">
+                        <img src="images/icon-scrollbar.svg" alt="">
+                    </div>
+
+                    <div class="scroll-track" id="scroll-track">
+                        <div class="scroll-thumb" id="scroll-thumb"></div>
+                    </div>
+
+                    <div class="scroll-btn" id="scroll-down">
+                        <img src="images/icon-scrollbar.svg" alt="">
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="chat-section">
+                <p>Abre un chat primero</p>
+                
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="src/chat.js"></script>
+</body>
+
+</html>

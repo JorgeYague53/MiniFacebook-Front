@@ -12,9 +12,11 @@ async function signup () {
                 alert ("Las contraseñas no coinciden")
             } else {            
               let signupResult= await newUserAPI ({
+                name: getHTMLbyId("name").value,
               username: getHTMLbyId("username").value,
               email: getHTMLbyId("email").value,
               password: password,
+              profilePhotoURL: ""
                         
           })
 

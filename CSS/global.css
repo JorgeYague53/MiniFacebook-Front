@@ -3,9 +3,9 @@
 :root {
     /* Color palette */
     --color-bg-light: #fffbf5;
-    --color-green-light: #E0E5D6;
-    --color-green-semilight: #B5BFBA;
-    --color-green-medium: #536B5E;
+    --color-green-light: #e0e5d6;
+    --color-green-semilight: #b5bfba;
+    --color-green-medium: #536b5e;
     --color-green-dark: #353e39;
     --color-pink-light: #feeef3;
     --color-pink-medium: #ba5070;
@@ -105,7 +105,6 @@
     box-sizing: border-box;
 }
 
-
 label {
     font-family: var(--font-primary);
     display: flex;
@@ -158,6 +157,29 @@ textarea::placeholder {
 textarea:focus {
     outline: none;
     border: none;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+.user-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing--2);
+}
+
+.name {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-lg);
+}
+
+.username {
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-xxs);
+
 }
 
 /* Qué unidad utilizar según el elemento
