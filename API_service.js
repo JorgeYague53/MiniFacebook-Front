@@ -70,3 +70,7 @@ export async function getUserFollowersAPI(userId) {
 export async function followUserAPI(followInfo) {
     return await doPost("/users/follow", followInfo)
 }
+
+export async function unfollowUserAPI(unfollowInfo) {
+    return await doPost("/users/unfollow", unfollowInfo)
+}

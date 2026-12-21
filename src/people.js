@@ -1,4 +1,4 @@
-import { searchUserAPI, followUserAPI } from "../API_service.js";
+import { searchUserAPI, followUserAPI, unfollowUserAPI } from "../API_service.js";
 import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js";
 
 displayLoggedUserImg()
@@ -15,6 +15,7 @@ async function searchUser() {
 
 function displaySearchedUsers(searchedUsers) {
     let inputValue = getHTMLbyId("search-bar-input").value
+
     if (inputValue == "") {
         getHTMLbyId("recommendations-section").style.display = "block"
         getHTMLbyId("search-results-container").style.display = "none"
@@ -24,8 +25,9 @@ function displaySearchedUsers(searchedUsers) {
         getHTMLbyId("recommendations-section").style.display = "none"
         getHTMLbyId("search-results-container").style.display = "flex"
         getHTMLbyId("search-results-list").innerHTML = ""
+
         searchedUsers.forEach(user => {
-        getHTMLbyId("search-results-list").innerHTML += `
+            getHTMLbyId("search-results-list").innerHTML += `
             <div class="user">
                 <div class="user-info">
                     <div class="user-img-container">
@@ -40,29 +42,53 @@ function displaySearchedUsers(searchedUsers) {
             </div>
         `
         });
+
         searchedUsers.forEach(user => {
             getHTMLbyId(`follow-btn-${user._id}`).addEventListener("click", () => {
-                followUser(user._id)
+                let button = getHTMLbyId(`follow-btn-${user._id}`)
+
+                if (button.classList.contains("clicked")) {
+                    unfollowUser(user._id)
+
+                } else {
+                    followUser(user._id)
+                }
+
                 updateFollowButton(user._id)
             })
         })
     }
-
-
 }
 
 
 
 async function followUser(user2Id) {
     let followInfo = {
-        user1Id: localStorage.getItem("userId"),              
+        user1Id: localStorage.getItem("userId"),
         user2Id: user2Id,
     }
-    
+
     await followUserAPI(followInfo)
 }
 
+async function unfollowUser(user2Id) {
+    let unfollowInfo = {
+        user1Id: localStorage.getItem("userId"),
+        user2Id: user2Id,
+    }
+
+    await unfollowUserAPI(unfollowInfo)
+}
+
 function updateFollowButton(user2Id) {
-    getHTMLbyId(`follow-btn-${user2Id}`).classList.add("clicked")
-    getHTMLbyId(`follow-btn-${user2Id}`).innerText = "Following"
+    let button = getHTMLbyId(`follow-btn-${user2Id}`)
+
+    button.classList.toggle("clicked")
+
+    if (button.classList.contains("clicked")) {
+        button.innerText = "Following"
+        
+    } else {
+        button.innerText = "Follow"
+    }
 }
