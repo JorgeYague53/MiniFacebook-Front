@@ -1,4 +1,5 @@
-const URL = "http://localhost:3000"
+// const URL = "http://localhost:3000"
+const URL = "https://mini-facebook-back.vercel.app/"
 
 //Funciones basicas de peticioón y envío.
 async function doGet (endpoint) {
