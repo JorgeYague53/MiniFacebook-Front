@@ -43,6 +43,7 @@ function displaySearchedUsers(searchedUsers) {
         searchedUsers.forEach(user => {
             getHTMLbyId(`follow-btn-${user._id}`).addEventListener("click", () => {
                 followUser(user._id)
+                updateFollowButton(user._id)
             })
         })
     }
@@ -57,5 +58,11 @@ async function followUser(user2Id) {
         user1Id: localStorage.getItem("userId"),              
         user2Id: user2Id,
     }
+    
     await followUserAPI(followInfo)
+}
+
+function updateFollowButton(user2Id) {
+    getHTMLbyId(`follow-btn-${user2Id}`).classList.add("clicked")
+    getHTMLbyId(`follow-btn-${user2Id}`).innerText = "Following"
 }
