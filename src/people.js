@@ -1,4 +1,4 @@
-import { searchUserAPI } from "../API_service.js";
+import { searchUserAPI, followUserAPI } from "../API_service.js";
 import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js";
 
 displayLoggedUserImg()
@@ -36,10 +36,26 @@ function displaySearchedUsers(searchedUsers) {
                         <p class="name">${user.name}</p>
                     </div>
                 </div>
-                <a class="button-primary-md follow-btn">Follow</a>
+                <a class="button-primary-md follow-btn" id="follow-btn-${user._id}">Follow</a>
             </div>
         `
         });
+        searchedUsers.forEach(user => {
+            getHTMLbyId(`follow-btn-${user._id}`).addEventListener("click", () => {
+                followUser(user._id)
+            })
+        })
     }
 
+
+}
+
+
+
+async function followUser(user2Id) {
+    let followInfo = {
+        user1Id: localStorage.getItem("userId"),              
+        user2Id: user2Id,
+    }
+    await followUserAPI(followInfo)
 }

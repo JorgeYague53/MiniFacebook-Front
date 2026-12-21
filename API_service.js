@@ -63,6 +63,6 @@ export async function getUserFollowersAPI(userId) {
     return await doGet(`/users/followers?id=${userId}`)
 }
 
-// export async function followUserAPI(followInfo) {
-//     return await doPost("/users/follow", followInfo)
-// }
+export async function followUserAPI(followInfo) {
+    return await doPost("/users/follow", followInfo)
+}
