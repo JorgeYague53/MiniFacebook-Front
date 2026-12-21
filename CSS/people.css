@@ -65,7 +65,7 @@ main {
     text-align: center;
 }
 
-#close-btn {
+/* #close-btn {
     display: block;
     background-color: var(--color-bg-light);
     padding: var(--spacing-md);
@@ -75,4 +75,47 @@ main {
 #close-btn:hover {
     padding: var(--spacing-md);
     background-color: var(--color-pink-light);
+} */
+
+#search-results-container{
+    display: none;
+    gap: var(--spacing-3xl);
+}
+
+#search-results-list {
+    background-color: var(--color-bg-light);
+    border: var(--border-width) solid var(--color-green-dark);
+    border-radius: var(--border-radius-medium);
+    padding: 0 var(--spacing-xl);
+    width: 100%;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3xl);
+    padding: var(--spacing-md) var(--spacing-5xl);
+    border-bottom: var(--border-width) solid var(--color-green-dark);
+}
+
+.user:last-child {
+    border-bottom: 0;
+}
+
+.user .user-info {
+    display: flex;
+}
+
+.user .name {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-green-semilight);
+    text-align: left;
+}
+
+.user .username {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    text-align: left;
 }
