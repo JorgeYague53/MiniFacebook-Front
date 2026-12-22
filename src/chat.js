@@ -1,5 +1,5 @@
-import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg} from "../app.js"
-import { postMessageAPI, getChatMessagesAPI, getUserFollowersAPI, getUserByIdAPI  } from "../API_service.js"
+import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js"
+import { postMessageAPI, getChatMessagesAPI, getUserFollowersAPI } from "../API_service.js"
 
 let currentUser = {}
 
@@ -8,41 +8,27 @@ giveUserIconActions()
 setDynamicProfileUrl()
 displayOpenedChats()
 
-// addEventToSendMessageBtn()
 
-// window.addEventListener("keypress", (e) => {
-//     if (e.key == "Enter") sendMessage()
-// })
-
-function addEventToSendMessageBtn() {
-    getHTMLbyId("send-message-btn").addEventListener("click", sendMessage)
-}
-
-let currentContact = {
-    name: "",
-    username: "",
-    userId: "",
-}
-
-async function sendMessage() {
-
+async function sendMessage(user2Id) {
+    
     let newMessage = {
         "sender": localStorage.getItem("userId"),
-        "receiver": currentContact.userId,
+        "receiver": user2Id,
         "message": getHTMLbyId("message-input").value,
         "date": Date.now()
     }
 
     getHTMLbyId("message-input").value = ""
 
-    if (newMessage != "") {
+    if (newMessage.message != "") {
         await postMessageAPI(newMessage);
     }
+
+    await displayMessages(user2Id)
 }
 
 async function displayOpenedChats() {
     let usersList = await getUserFollowersAPI(localStorage.getItem("userId"))
-
 
     usersList.forEach(user => {
         getHTMLbyId("contacts-list").innerHTML += `
@@ -65,20 +51,15 @@ async function displayOpenedChats() {
     });
 
     addEventToUsers(usersList)
-
 }
 
 function addEventToUsers(usersList) {
     usersList.forEach(user => {
-        console.log(user);
-        
         getHTMLbyId(`contact-${user._id}`).addEventListener("click", () => {
             openChat(user)
         })
     })
-
 }
-
 
 async function openChat(user) {
     currentUser = user;
@@ -86,48 +67,36 @@ async function openChat(user) {
     let messagesHTML = await fetch("messages-section.html")
     getHTMLbyId("chat-section").innerHTML = await messagesHTML.text()
     getHTMLbyId("name").innerText = currentUser.name
-    // getHTMLbyId("name").innerText = currentUser.profilePhotoURL
+    getHTMLbyId("user-chat-img").src = currentUser.profilePhotoURL
 
-    displayMessages(user)
+    displayMessages(user._id)
+    addEventToSendMessageBtn(user)
 }
 
-async function displayMessages(user) {
-    let user1 = localStorage.getItem("userId")
-    let user2 = user._id
+function addEventToSendMessageBtn(user) {
+    getHTMLbyId("send-message-btn").addEventListener("click", () => {
+        sendMessage(user._id)
+    })
+    window.addEventListener("keypress", (e) => {
+        if (e.key == "Enter") sendMessage(user._id)
+    })
+}
 
-    // let conversation = await getChatMessagesAPI(user1, user2)
+async function displayMessages(user2Id) {
+    let user1Id = localStorage.getItem("userId")
 
-    let messages = [
-        {
-            sender: "1",
-            receiver: "2",
-            message: "hola",
-            date: Date.now()
-        },
-        {
-            sender: "1",
-            receiver: "2",
-            message: "que tal?",
-            date: Date.now()
-        },
-        {
-            sender: "2",
-            receiver: "1",
-            message: "bien, tu?",
-            date: Date.now()
-        }
-    ]
+    let conversation = await getChatMessagesAPI(user1Id, user2Id)
 
-
-    messages.forEach(message => {
+    getHTMLbyId("messages-container").innerHTML = ""
+    conversation.forEach(message => {
         let messageClass
         let containerAlign
 
-        if (message.sender == "1") {
+        if (message.sender == user1Id) {
             messageClass = "own-message"
             containerAlign = "right-align"
         }
-        if (message.sender == "2") {
+        if (message.sender == user2Id) {
             messageClass = "contact-message"
         }
 
@@ -140,7 +109,7 @@ async function displayMessages(user) {
                     <p class="date">${formatedDate}</p>
                 </div>
             </div>
-            ` 
+            `
     })
 
     getHTMLbyId("messages-container").scrollTop = getHTMLbyId("messages-container").scrollHeight;
