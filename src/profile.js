@@ -92,28 +92,18 @@ async function displayUserFollowers() {
     let userFollowers = await getUserFollowersAPI(selectedUserId)
 
     for (const follower of userFollowers) {
-        let followerUserInfo
-
-        if (follower.user1Id == selectedUserId) {
-            followerUserInfo = await getUserByIdAPI(follower.user2Id)
-        }
-
-        if (follower.user2Id == selectedUserId) {
-            followerUserInfo = await getUserByIdAPI(follower.user1Id)
-        }
 
         getHTMLbyId("profile-content-container").innerHTML += `
             <div class="follower">
                 <div class="user-info">
                     <div class="user-img-container">
-                        <img src="${followerUserInfo.profilePhotoURL}" alt="">
+                        <img src="${follower.profilePhotoURL}" alt="">
                     </div>
                     <div class="user-text">
-                        <p class="username">${followerUserInfo.username}</p>
-                        <p class="name">${followerUserInfo.name}</p>
+                        <p class="username">${follower.username}</p>
+                        <p class="name">${follower.name}</p>
                     </div>
                 </div>
-                <a class="button-primary-md follow-btn">Provisional (Hay que actualizar segun la userinfo)</a>
             </div>
         `
     }  

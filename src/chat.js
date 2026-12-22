@@ -1,5 +1,5 @@
 import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg} from "../app.js"
-import { postMessageAPI, getChatsAPI, getChatMessagesAPI,  } from "../API_service.js"
+import { postMessageAPI, getChatMessagesAPI, getUserFollowersAPI, getUserByIdAPI  } from "../API_service.js"
 
 let currentUser = {}
 
@@ -41,10 +41,13 @@ async function sendMessage() {
 }
 
 async function displayOpenedChats() {
-    let usersList = await getChatsAPI(localStorage.getItem("userId"))
-    usersList.forEach(user => {
+    let usersList = await getUserFollowersAPI(localStorage.getItem("userId"))
+
+
+    usersList.forEach(async user => {
+        let userInfo = await getUserByIdAPI(user.user2Id)
         getHTMLbyId("contacts-list").innerHTML += `
-        <div class="contact" id="contact-${user.followerUsername}">
+        <div class="contact" id="contact-${userInfo.username}">
             <div class="user-info">
                 <div class="user-img-container">
                     <img src="" alt="">
@@ -52,16 +55,16 @@ async function displayOpenedChats() {
 
                 <div class="user-text">
                     <div class="date-container">
-                        <p class="name">${user.followerName}</p>
+                        <p class="name">${userInfo.name}</p>
                         <p class="date">00/00/0000</p>
                     </div>
-                    <p class="username">${user.followerUsername}</p>
+                    <p class="username">${userInfo.username}</p>
                 </div>
             </div>
         </div>
     `
     });
-    addEventToUsers(usersList)
+    // addEventToUsers(usersList)
 
 }
 
