@@ -74,3 +74,7 @@ export async function unfollowUserAPI(unfollowInfo) {
 export async function getUserFollowingsAPI(userId) {
     return await doGet(`/users/followings/?id=${userId}`)
 }
+
+export async function getUserMutualsAPI(userId) {
+    return await doGet(`/users/mutuals/?id=${userId}`)
+}
