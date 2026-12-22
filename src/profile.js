@@ -113,33 +113,25 @@ async function displayUserFollowers() {
 
 
 async function displayUserFollowing() {
-    updateTabButtonState("following-btn")
     getHTMLbyId("profile-content-container").innerHTML = ""
+    updateTabButtonState("following-btn")
+
     let userFollowing = await getUserFollowingsAPI(selectedUserId)
-console.log(userFollowing)
-    for (const follower of userFollowing) {
-        let followingUserInfo
 
-        if (follower.user1Id == selectedUserId) {
-            followingUserInfo = await getUserByIdAPI(follower.user2Id)
-        }
-
-        if (follower.user2Id == selectedUserId) {
-            followingUserInfo = await getUserByIdAPI(follower.user1Id)
-        }
+    for (const following of userFollowing) {
 
         getHTMLbyId("profile-content-container").innerHTML += `
             <div class="follower">
                 <div class="user-info">
                     <div class="user-img-container">
-                        <img src="${followingUserInfo.profilePhotoURL}" alt="">
+                        <img src="${following.profilePhotoURL}" alt="">
                     </div>
                     <div class="user-text">
-                        <p class="username">${followingUserInfo.username}</p>
-                        <p class="name">${followingUserInfo.name}</p>
+                        <p class="username">${following.username}</p>
+                        <p class="name">${following.name}</p>
                     </div>
                 </div>
-                <a class="button-primary-md follow-btn">Provisional (Hay que actualizar segun la userinfo)</a>
+                <a class="button-primary-md follow-btn">Unfollow</a>
             </div>
         `
     }  
