@@ -1,5 +1,5 @@
 import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg, logout } from "../app.js"
-import { postMessageAPI, getChatMessagesAPI, getUserFollowersAPI } from "../API_service.js"
+import { postMessageAPI, getChatMessagesAPI, getUserMutualsAPI } from "../API_service.js"
 
 let currentUser
 
@@ -29,8 +29,8 @@ async function sendMessage(user2Id) {
 }
 
 async function displayOpenedChats() {
-    let usersList = await getUserFollowersAPI(localStorage.getItem("userId"))
-
+    let usersList = await getUserMutualsAPI(localStorage.getItem("userId"))
+console.log(usersList)
     usersList.forEach(user => {
         getHTMLbyId("contacts-list").innerHTML += `
         <div class="contact" id="contact-${user._id}">
