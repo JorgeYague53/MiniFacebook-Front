@@ -1,5 +1,5 @@
 const URL = "http://localhost:3000"
-// const URL = "https://mini-facebook-back.vercel.app/"
+// const URL = "https://mini-facebook-back.vercel.app"
 
 //Funciones basicas de peticioón y envío.
 async function doGet (endpoint) {
@@ -64,7 +64,7 @@ export async function getUserPostsAPI(userId) {
 }
 
 export async function getUserFollowersAPI(userId) {
-    return await doGet(`/users/followers?id=${userId}`)
+    return await doGet(`/users/followers/?id=${userId}`)
 }
 
 export async function followUserAPI(followInfo) {
@@ -73,4 +73,8 @@ export async function followUserAPI(followInfo) {
 
 export async function unfollowUserAPI(unfollowInfo) {
     return await doPost("/users/unfollow", unfollowInfo)
+}
+
+export async function getUserFollowingsAPI(userId) {
+    return await doGet(`/users/followings/?id=${userId}`)
 }

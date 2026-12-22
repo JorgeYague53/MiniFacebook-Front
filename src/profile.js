@@ -1,5 +1,5 @@
 import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js";
-import { getUserPostsAPI, getUserByIdAPI, getUserFollowersAPI } from "../API_service.js";
+import { getUserPostsAPI, getUserByIdAPI, getUserFollowersAPI, getUserFollowingsAPI } from "../API_service.js";
 
 let params = new URLSearchParams(window.location.search);
 let loggedUserId = localStorage.getItem("userId")
@@ -125,20 +125,34 @@ async function displayUserFollowers() {
 async function displayUserFollowing() {
     updateTabButtonState("following-btn")
     getHTMLbyId("profile-content-container").innerHTML = ""
+    let userFollowing = await getUserFollowingsAPI(selectedUserId)
+console.log(userFollowing)
+    for (const follower of userFollowing) {
+        let followingUserInfo
 
+        if (follower.user1Id == selectedUserId) {
+            followingUserInfo = await getUserByIdAPI(follower.user2Id)
+        }
 
-    // if (selectedUserId == loggedUserId) {
-    //     document.querySelectorAll(".follow-btn").forEach(btn => {
-    //         btn.classList.add("clicked")
-    //         btn.innerText = "Following"
-    //     })
-    // }
+        if (follower.user2Id == selectedUserId) {
+            followingUserInfo = await getUserByIdAPI(follower.user1Id)
+        }
 
-    // if (selectedUserId != loggedUserId) {
-    //     document.querySelectorAll(".follow-btn").forEach(btn => {
-    //         btn.innerText = "Follow"
-    //     })
-    // }
+        getHTMLbyId("profile-content-container").innerHTML += `
+            <div class="follower">
+                <div class="user-info">
+                    <div class="user-img-container">
+                        <img src="${followingUserInfo.profilePhotoURL}" alt="">
+                    </div>
+                    <div class="user-text">
+                        <p class="username">${followingUserInfo.username}</p>
+                        <p class="name">${followingUserInfo.name}</p>
+                    </div>
+                </div>
+                <a class="button-primary-md follow-btn">Provisional (Hay que actualizar segun la userinfo)</a>
+            </div>
+        `
+    }  
 }
 
 function giveEventToTabsButtons() {
