@@ -44,33 +44,35 @@ async function displayOpenedChats() {
     let usersList = await getUserFollowersAPI(localStorage.getItem("userId"))
 
 
-    usersList.forEach(async user => {
-        let userInfo = await getUserByIdAPI(user.user2Id)
+    usersList.forEach(user => {
         getHTMLbyId("contacts-list").innerHTML += `
-        <div class="contact" id="contact-${userInfo.username}">
+        <div class="contact" id="contact-${user._id}">
             <div class="user-info">
                 <div class="user-img-container">
-                    <img src="" alt="">
+                    <img src="${user.profilePhotoURL}" alt="">
                 </div>
 
                 <div class="user-text">
                     <div class="date-container">
-                        <p class="name">${userInfo.name}</p>
+                        <p class="name">${user.name}</p>
                         <p class="date">00/00/0000</p>
                     </div>
-                    <p class="username">${userInfo.username}</p>
+                    <p class="username">${user.username}</p>
                 </div>
             </div>
         </div>
     `
     });
-    // addEventToUsers(usersList)
+
+    addEventToUsers(usersList)
 
 }
 
 function addEventToUsers(usersList) {
     usersList.forEach(user => {
-        getHTMLbyId(`contact-${user.followerUsername}`).addEventListener("click", () => {
+        console.log(user);
+        
+        getHTMLbyId(`contact-${user._id}`).addEventListener("click", () => {
             openChat(user)
         })
     })
@@ -83,7 +85,7 @@ async function openChat(user) {
 
     let messagesHTML = await fetch("messages-section.html")
     getHTMLbyId("chat-section").innerHTML = await messagesHTML.text()
-    getHTMLbyId("name").innerText = currentUser.followerName
+    getHTMLbyId("name").innerText = currentUser.name
     // getHTMLbyId("name").innerText = currentUser.profilePhotoURL
 
     displayMessages(user)
