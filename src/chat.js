@@ -1,4 +1,4 @@
-import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js"
+import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg, logout } from "../app.js"
 import { postMessageAPI, getChatMessagesAPI, getUserFollowersAPI } from "../API_service.js"
 
 let currentUser
@@ -7,6 +7,9 @@ displayLoggedUserImg()
 giveUserIconActions()
 setDynamicProfileUrl()
 displayOpenedChats()
+
+
+getHTMLbyId("logout-btn").addEventListener("click", logout)
 
 
 async function sendMessage(user2Id) {

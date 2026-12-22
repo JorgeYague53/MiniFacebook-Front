@@ -1,9 +1,13 @@
 import { searchUserAPI, followUserAPI, unfollowUserAPI } from "../API_service.js";
-import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js";
+import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg, logout } from "../app.js";
 
 displayLoggedUserImg()
 giveUserIconActions()
 setDynamicProfileUrl()
+
+
+getHTMLbyId("logout-btn").addEventListener("click", logout)
+
 
 window.addEventListener("input", searchUser)
 

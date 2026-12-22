@@ -14,12 +14,6 @@ export function toggleUserOptions(id, styleClass) {
     getHTMLbyId(id).classList.toggle(styleClass)
 }
 
-function searchUsers(users) {
-    array.forEach(element => {
-
-    });
-}
-
 export function setDynamicProfileUrl() {
     let loggedUserId = localStorage.getItem("userId")
     getHTMLbyId("my-profile-url").href = "profile.html?id=" + loggedUserId
@@ -29,4 +23,10 @@ export function setDynamicProfileUrl() {
 export async function displayLoggedUserImg() {
     let loggedUserInfo = await getUserByIdAPI(localStorage.getItem("userId"))  
     getHTMLbyId("logged-user-img").src = loggedUserInfo.profilePhotoURL
+}
+
+export function logout() {    
+    localStorage.removeItem("userId")
+    localStorage.removeItem("userPassword")
+    window.location.href = "login.html"
 }
