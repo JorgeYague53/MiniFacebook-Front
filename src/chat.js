@@ -1,7 +1,7 @@
 import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg } from "../app.js"
 import { postMessageAPI, getChatMessagesAPI, getUserFollowersAPI } from "../API_service.js"
 
-let currentUser = {}
+let currentUser
 
 displayLoggedUserImg()
 giveUserIconActions()
@@ -23,8 +23,6 @@ async function sendMessage(user2Id) {
     if (newMessage.message != "") {
         await postMessageAPI(newMessage);
     }
-
-    await displayMessages(user2Id)
 }
 
 async function displayOpenedChats() {
@@ -69,7 +67,7 @@ async function openChat(user) {
     getHTMLbyId("name").innerText = currentUser.name
     getHTMLbyId("user-chat-img").src = currentUser.profilePhotoURL
 
-    displayMessages(user._id)
+    displayMessages()
     addEventToSendMessageBtn(user)
 }
 
@@ -82,8 +80,9 @@ function addEventToSendMessageBtn(user) {
     })
 }
 
-async function displayMessages(user2Id) {
+async function displayMessages() {
     let user1Id = localStorage.getItem("userId")
+    let user2Id = currentUser._id
 
     let conversation = await getChatMessagesAPI(user1Id, user2Id)
 
@@ -111,6 +110,13 @@ async function displayMessages(user2Id) {
             </div>
             `
     })
+
+    setTimeout(() => {
+        if (currentUser) {
+            displayMessages()   
+        }
+
+    }, 1000) 
 
     getHTMLbyId("messages-container").scrollTop = getHTMLbyId("messages-container").scrollHeight;
 }
