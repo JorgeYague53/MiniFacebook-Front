@@ -33,11 +33,12 @@ async function displayLatestPosts() {
     getHTMLbyId("posts-container").innerHTML = ""
     latestPostsList.forEach(async post => {
         let user = await getUserByIdAPI(post.ownerId)
+
         getHTMLbyId("posts-container").innerHTML += `
         <div class="post">
             <div class="user-info">
                 <a href="profile.html?id=${user._id}" class="user-img-container">
-                    <img src="${user.profilePhotoURL}" alt="">
+                    <img id="img-user-${user._id}" src="${user.profilePhotoURL}" alt="">
                 </a>
                 <div class="user-text">
                     <p class="name">${user.name}</p>
@@ -49,5 +50,9 @@ async function displayLatestPosts() {
             </div>
         </div>
         `
+
+        if (user.profilePhotoURL == "") {
+            getHTMLbyId(`img-user-${user._id}`).src = "./images/img-placeholder.jpg"
+        }
     })
 }

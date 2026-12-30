@@ -21,10 +21,23 @@ getHTMLbyId("logout-btn").addEventListener("click", logout)
 
 
 async function displayUserProfileInfo() {
-    getHTMLbyId("profile-img").src = selectedUserInfo.profilePhotoURL
+
+    if (selectedUserInfo.profilePhotoURL == "") {
+        getHTMLbyId("profile-img").src = "./images/img-placeholder.jpg"
+
+    } else {
+        getHTMLbyId("profile-img").src = selectedUserInfo.profilePhotoURL
+    }
+
     getHTMLbyId("profile-name").innerText = selectedUserInfo.name
     getHTMLbyId("profile-username").innerText += selectedUserInfo.username
-    getHTMLbyId("profile-bio").innerText = selectedUserInfo.bio
+
+    if (selectedUserInfo.bio == undefined) {
+        getHTMLbyId("profile-bio").innerText = ""
+
+    } else {
+        getHTMLbyId("profile-bio").innerText = selectedUserInfo.bio
+    }
 
     if (selectedUserId == loggedUserId) {
         getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="edit-profile-btn">Edit profile</a>`
@@ -45,7 +58,7 @@ async function displayUserPosts() {
         <div class="post">
             <div class="user-info">
                 <div class="user-img-container">
-                    <img src="${selectedUserInfo.profilePhotoURL}" alt="">
+                    <img id="img-user-${selectedUserInfo._id}" src="${selectedUserInfo.profilePhotoURL}" alt="">
                 </div>
                 <div class="user-text">
                     <p class="name">${selectedUserInfo.name}</p>
@@ -57,6 +70,13 @@ async function displayUserPosts() {
             </div>
         </div>
         `
+
+        if (selectedUserInfo.profilePhotoURL == "") {
+            getHTMLbyId(`img-user-${selectedUserInfo._id}`).src = "./images/img-placeholder.jpg"
+
+        } else {
+            getHTMLbyId(`img-user-${selectedUserInfo._id}`).src = selectedUserInfo.profilePhotoURL
+        }
     });
 }
 
@@ -82,7 +102,7 @@ async function displayUserFollowers() {
                 </div>
             </div>
         `
-    }  
+    }
 }
 
 
@@ -110,7 +130,7 @@ async function displayUserFollowing() {
                 <a class="button-primary-md follow-btn">Unfollow</a>
             </div>
         `
-    }  
+    }
 }
 
 function giveEventToTabsButtons() {
