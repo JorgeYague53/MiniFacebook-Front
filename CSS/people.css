@@ -1,4 +1,5 @@
-html, body {
+html,
+body {
     height: 100%;
     margin: 0;
     overflow: hidden;
@@ -34,8 +35,7 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--spacing-sm);
-    padding-left: var(--spacing-3xl);
+    padding: var(--spacing-2xl) var(--spacing-3xl);
     background-color: var(--color-pink-medium);
     border-bottom: var(--border-width) solid var(--color-green-dark);
 }
@@ -47,37 +47,44 @@ main {
 
 #section-content {
     display: flex;
-    justify-content: space-between;
+    gap: var(--spacing-md);
     padding: var(--spacing-3xl);
 }
 
 .user-card {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border: var(--border-width) solid var(--color-green-light);
+    gap: var(--spacing-xl);
     padding: var(--spacing-3xl);
+    border: var(--border-width) solid var(--color-green-light);
     border-radius: var(--border-radius-medium);
 }
 
-.name, .username {
+.user-card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+.user-card .name,
+.user-card .username {
     text-align: center;
 }
 
-/* #close-btn {
-    display: block;
-    background-color: var(--color-bg-light);
-    padding: var(--spacing-md);
-    border-radius: var(--border-radius-medium);
+.card-btn {
+    width: 100%;
+    text-align: center;
 }
 
-#close-btn:hover {
-    padding: var(--spacing-md);
-    background-color: var(--color-pink-light);
-} */
 
-#search-results-container{
+
+/* Search user list styles */
+
+#search-results-container {
     display: none;
     gap: var(--spacing-3xl);
 }
@@ -103,19 +110,20 @@ main {
     border-bottom: 0;
 }
 
-.user .user-info {
-    display: flex;
-}
-
-.user .name {
+.name {
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-regular);
     color: var(--color-green-semilight);
     text-align: left;
 }
 
-.user .username {
+.username {
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-semibold);
     text-align: left;
+}
+
+.user-card .user-img-container {
+    width: 120px;
+    height: 120px;
 }
