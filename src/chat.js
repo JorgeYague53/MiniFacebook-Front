@@ -30,13 +30,12 @@ async function sendMessage(user2Id) {
 
 async function displayOpenedChats() {
     let usersList = await getUserMutualsAPI(localStorage.getItem("userId"))
-console.log(usersList)
     usersList.forEach(user => {
         getHTMLbyId("contacts-list").innerHTML += `
         <div class="contact" id="contact-${user._id}">
             <div class="user-info">
                 <div class="user-img-container">
-                    <img src="${user.profilePhotoURL}" alt="">
+                    <img id="img-user-${user._id}" src="${user.profilePhotoURL}" alt="">
                 </div>
 
                 <div class="user-text">
@@ -49,6 +48,12 @@ console.log(usersList)
             </div>
         </div>
     `
+    if (user.profilePhotoURL == "") {
+            getHTMLbyId(`img-user-${user._id}`).src = "./images/img-placeholder.jpg"
+
+        } else {
+            getHTMLbyId(`img-user-${user._id}`).src = user.profilePhotoURL
+        }
     });
 
     addEventToUsers(usersList)
@@ -68,7 +73,14 @@ async function openChat(user) {
     let messagesHTML = await fetch("messages-section.html")
     getHTMLbyId("chat-section").innerHTML = await messagesHTML.text()
     getHTMLbyId("name").innerText = currentUser.name
-    getHTMLbyId("user-chat-img").src = currentUser.profilePhotoURL
+
+    if (currentUser.profilePhotoURL == "") {
+            getHTMLbyId("user-chat-img").src = "./images/img-placeholder.jpg"
+
+        } else {
+            getHTMLbyId("user-chat-img").src = currentUser.profilePhotoURL
+        }
+    
 
     displayMessages()
     addEventToSendMessageBtn(user)

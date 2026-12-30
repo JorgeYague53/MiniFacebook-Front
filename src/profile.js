@@ -93,7 +93,7 @@ async function displayUserFollowers() {
             <div class="follower">
                 <div class="user-info">
                     <div class="user-img-container">
-                        <img src="${follower.profilePhotoURL}" alt="">
+                        <img id="img-user-${follower._id}" src="${follower.profilePhotoURL}" alt="">
                     </div>
                     <div class="user-text">
                         <p class="username">${follower.username}</p>
@@ -102,6 +102,13 @@ async function displayUserFollowers() {
                 </div>
             </div>
         `
+
+        if (follower.profilePhotoURL == "") {
+            getHTMLbyId(`img-user-${follower._id}`).src = "./images/img-placeholder.jpg"
+
+        } else {
+            getHTMLbyId(`img-user-${follower._id}`).src = follower.profilePhotoURL
+        }
     }
 }
 
@@ -120,7 +127,7 @@ async function displayUserFollowing() {
             <div class="follower">
                 <div class="user-info">
                     <div class="user-img-container">
-                        <img src="${following.profilePhotoURL}" alt="">
+                        <img id="img-user-${following._id}" src="${following.profilePhotoURL}" alt="">
                     </div>
                     <div class="user-text">
                         <p class="username">${following.username}</p>
@@ -130,7 +137,16 @@ async function displayUserFollowing() {
                 <a class="button-primary-md follow-btn">Unfollow</a>
             </div>
         `
+
+        if (following.profilePhotoURL == "") {
+            getHTMLbyId(`img-user-${following._id}`).src = "./images/img-placeholder.jpg"
+
+        } else {
+            getHTMLbyId(`img-user-${following._id}`).src = following.profilePhotoURL
+        }
     }
+
+
 }
 
 function giveEventToTabsButtons() {
