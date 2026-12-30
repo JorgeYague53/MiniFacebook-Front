@@ -21,8 +21,13 @@ export function setDynamicProfileUrl() {
 }
 
 export async function displayLoggedUserImg() {
-    let loggedUserInfo = await getUserByIdAPI(localStorage.getItem("userId"))  
-    getHTMLbyId("logged-user-img").src = loggedUserInfo.profilePhotoURL
+    let loggedUserInfo = await getUserByIdAPI(localStorage.getItem("userId"))
+    if (loggedUserInfo.profilePhotoURL == "") {
+        getHTMLbyId("logged-user-img").src = "./images/img-placeholder.jpg"
+
+    }  else {
+        getHTMLbyId("logged-user-img").src = loggedUserInfo.profilePhotoURL
+    }
 }
 
 export function logout() {    
