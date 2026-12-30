@@ -41,7 +41,6 @@ async function displayOpenedChats() {
                 <div class="user-text">
                     <div class="date-container">
                         <p class="name">${user.name}</p>
-                        <p class="date">00/00/0000</p>
                     </div>
                     <p class="username">${user.username}</p>
                 </div>
