@@ -13,7 +13,7 @@ getHTMLbyId("logout-btn").addEventListener("click", logout)
 
 
 async function sendMessage(user2Id) {
-    
+
     let newMessage = {
         "sender": localStorage.getItem("userId"),
         "receiver": user2Id,
@@ -47,7 +47,7 @@ async function displayOpenedChats() {
             </div>
         </div>
     `
-    if (user.profilePhotoURL == "") {
+        if (user.profilePhotoURL == "") {
             getHTMLbyId(`img-user-${user._id}`).src = "./images/img-placeholder.jpg"
 
         } else {
@@ -68,18 +68,20 @@ function addEventToUsers(usersList) {
 
 async function openChat(user) {
     currentUser = user;
+    getHTMLbyId("chat-section").classList.remove("closed")
+
 
     let messagesHTML = await fetch("messages-section.html")
     getHTMLbyId("chat-section").innerHTML = await messagesHTML.text()
     getHTMLbyId("name").innerText = currentUser.name
 
     if (currentUser.profilePhotoURL == "") {
-            getHTMLbyId("user-chat-img").src = "./images/img-placeholder.jpg"
+        getHTMLbyId("user-chat-img").src = "./images/img-placeholder.jpg"
 
-        } else {
-            getHTMLbyId("user-chat-img").src = currentUser.profilePhotoURL
-        }
-    
+    } else {
+        getHTMLbyId("user-chat-img").src = currentUser.profilePhotoURL
+    }
+
 
     displayMessages()
     addEventToSendMessageBtn(user)
@@ -127,10 +129,10 @@ async function displayMessages() {
 
     setTimeout(() => {
         if (currentUser) {
-            displayMessages()   
+            displayMessages()
         }
 
-    }, 1000) 
+    }, 1000)
 
     getHTMLbyId("messages-container").scrollTop = getHTMLbyId("messages-container").scrollHeight;
 }
