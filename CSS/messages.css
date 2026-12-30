@@ -166,7 +166,6 @@ main {
     display: flex;
     gap: var(--spacing-6xl);
     align-items: center;
-    padding: var(--spacing-none);
     width: 100%;
     border: var(--border-width) solid var(--color-green-dark);
     box-shadow: var(--shadow-hard-green);

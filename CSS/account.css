@@ -1,89 +1,158 @@
-#account-header { 
+#account-header {
     justify-content: center;
-
 }
-.account-form { 
-    width: 463px;;
+
+.account-form-container {
+    width: 500px;
+    
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 10px; 
-    border-radius: 4px;
-    padding-bottom: 10px;
-    margin-top:  40px; 
-    position: fixed;
-    border: 2px solid  var(--color-green-dark);
+    border-radius: var(--border-radius-medium);
+    border: var(--border-width) solid var(--color-green-dark);
     background-color: var(--color-bg-light);
 }
-.account-form-header{
+
+.account-form-header {
+    padding: var(--spacing-xl) var(--spacing-3xl);
+    border-bottom: var(--border-width) solid var(--color-green-dark);
+}
+
+h2 {
     color: var(--color-bg-light);
     font-size: var(--font-size-2xl);
     font-weight: var(--font-weight-regular);
-    padding: 10px; 
 }
+
 #login-form {
-    margin-left:  50%; 
+    position: absolute;
+    top: 15%;
+    right: 5%;
 }
+
+#signup-form {
+    position: absolute;
+    top: 15%;
+    left: 5%;
+}
+
 #login-form-header {
-    border-bottom: 2px solid var(--color-green-dark);
     background-color: var(--color-green-medium);
 }
-#signup-form {
-    margin-left:  20%; 
-}
+
 #signup-form-header {
-    border-bottom: 2px solid var(--color-green-dark);
     background-color: var(--color-pink-medium);
 }
 
-#account-form-labelsInputs {
-   
-    display: flex; 
+#account-form-content {
+    display: flex;
     flex-direction: column;
-    padding: 10px;
-    gap: 10px;
-   align-items: center;
+    padding: var(--spacing-3xl);
+    gap: var(--spacing-3xl);
+    align-items: center;
 }
 
+.account-input {
+    font-size: var(--font-size-md);
+    width: 100%;
+    height: 52px;
+    border-radius: var(--border-radius-medium);
+    border: var(--border-width) solid var(--color-green-dark);
+    padding: var(--spacing-xl);
+    background-color: var(--color-bg-light);
+}
 
-#account-pregunta {
-    padding: 10px;
+#account-question {
+    font-size: var(--font-size-sm);
     text-align: center;
-
-    
 }
 
+.bg-image {
+    width: 68%;
+    position: fixed;
+    pointer-events: none;
+    bottom: 0;
+}
 
 #signup-image {
-    width: 68%;
-    position: fixed;
-    pointer-events: none;
-    bottom: 0;
     right: 0;
-
 }
-#login-image {
-    width: 68%;
-    position: fixed;
-    pointer-events: none;
-    bottom: 0;
-    left: 0;
 
+#login-image {
+    left: 0;
 }
 
 #signup-a {
-   color: var(--color-pink-medium);
-   text-decoration: underline;
+    color: var(--color-pink-medium);
 }
+
 #login-a {
-   color: var(--color-green-medium);
-   text-decoration: underline;
-}
-#account-button {
-    width: max-content;
+    color: var(--color-green-medium);
 }
 
-
-#account-formexcept-signup-button {
+#account-inputs-container {
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4xl);
+}
+
+#flex-inputs {
+    display: flex;
+    gap: var(--spacing-3xl);
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+#password-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#password-label a {
+    color: var(--color-pink-medium);
+    font-size: var(--font-size-sm);
+}
+
+.password-input-container {
+    display: flex;
+    gap: var(--spacing-6xl);
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    border: var(--border-width) solid var(--color-green-dark);
+    border-radius: var(--border-radius-medium);
+    padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-xl);
+}
+
+.password-input-container input {
+    display: flex;
+    gap: var(--spacing-6xl);
+    align-items: center;
+    width: 100%;
+    font-size: var(--font-size-md);
+    background-color: var(--color-bg-light);
+}
+
+.password-input-container img {
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-medium);
+}
+
+.password-input-container img:hover {
+    padding: var(--spacing-md);
+    background-color: var(--color-pink-light);
+}
+
+.wavy-underline {
+    text-decoration: underline wavy;
+}
+
+.wavy-underline:hover {
+    text-decoration: none;
 }
