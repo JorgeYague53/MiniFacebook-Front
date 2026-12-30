@@ -78,3 +78,7 @@ export async function getUserFollowingsAPI(userId) {
 export async function getUserMutualsAPI(userId) {
     return await doGet(`/users/mutuals/?id=${userId}`)
 }
+
+export async function getRandomUsersNotFollowedAPI(userId) {
+    return await doPost(`/users/random`, {loggedUserId: userId})
+}

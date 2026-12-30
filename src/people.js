@@ -1,9 +1,10 @@
-import { searchUserAPI, followUserAPI, unfollowUserAPI } from "../API_service.js";
+import { searchUserAPI, followUserAPI, unfollowUserAPI, getRandomUsersNotFollowedAPI } from "../API_service.js";
 import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg, logout } from "../app.js";
 
 displayLoggedUserImg()
 giveUserIconActions()
 setDynamicProfileUrl()
+displayRecommendedUsers()
 
 
 getHTMLbyId("logout-btn").addEventListener("click", logout)
@@ -64,8 +65,6 @@ function displaySearchedUsers(searchedUsers) {
     }
 }
 
-
-
 async function followUser(user2Id) {
     let followInfo = {
         user1Id: localStorage.getItem("userId"),
@@ -91,8 +90,35 @@ function updateFollowButton(user2Id) {
 
     if (button.classList.contains("clicked")) {
         button.innerText = "Following"
-        
+
     } else {
         button.innerText = "Follow"
     }
+}
+
+async function displayRecommendedUsers() {
+    let loggedUserId = localStorage.getItem("userId")
+    console.log(loggedUserId);
+    
+    let randomUsers = await getRandomUsersNotFollowedAPI(loggedUserId)
+    console.log(randomUsers);
+    
+
+    randomUsers.forEach(user => {
+        getHTMLbyId("section-content").innerHTML += `
+        <div class="user-card">
+            <div class="user-card-info">
+                <div class="user-img-container">
+                    <img src="${user.profilePhotoURL}" alt="">
+                </div>
+
+                <div class="user-text">
+                    <p class="username">@${user.username}</p>
+                    <p class="name">${user.name}</p>
+                </div>
+            </div>
+            <a class="button-primary-md card-btn">Follow</a>
+        </div>
+        `
+    })
 }
