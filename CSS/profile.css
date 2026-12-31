@@ -67,11 +67,6 @@ main {
     font-weight: var(--font-weight-regular);
 }
 
-#edit-profile-btn,
-#follow-profile-btn {
-    width: max-content;
-}
-
 #my-profile-main {
     width: 70%;
     min-height: 0;

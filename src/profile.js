@@ -1,4 +1,4 @@
-import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg, logout } from "../app.js";
+import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg, logout, addFollowEventsToButtons } from "../app.js";
 import { getUserPostsAPI, getUserByIdAPI, getUserFollowersAPI, getUserFollowingsAPI } from "../API_service.js";
 
 let params = new URLSearchParams(window.location.search);
@@ -44,7 +44,9 @@ async function displayUserProfileInfo() {
     }
 
     if (selectedUserId != loggedUserId) {
-        getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="follow-profile-btn">Follow</a>`
+        getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="follow-btn-${selectedUserId}">Follow</a>`
+        
+        addFollowEventsToButtons([selectedUserInfo])
     }
 }
 
@@ -80,7 +82,6 @@ async function displayUserPosts() {
     });
 }
 
-
 async function displayUserFollowers() {
     getHTMLbyId("profile-content-container").innerHTML = ""
     updateTabButtonState("followers-btn")
@@ -112,14 +113,13 @@ async function displayUserFollowers() {
     }
 }
 
-
-
-
 async function displayUserFollowing() {
     getHTMLbyId("profile-content-container").innerHTML = ""
     updateTabButtonState("following-btn")
 
     let userFollowing = await getUserFollowingsAPI(selectedUserId)
+    console.log(userFollowing);
+
 
     for (const following of userFollowing) {
 
@@ -134,7 +134,9 @@ async function displayUserFollowing() {
                         <p class="name">${following.name}</p>
                     </div>
                 </div>
-                <a class="button-primary-md follow-btn">Unfollow</a>
+                ${selectedUserId == loggedUserId ? `
+                <a class="button-primary-md clicked follow-btn" id="follow-btn-${following._id}">Following</a>
+            ` : ""}
             </div>
         `
 
@@ -146,7 +148,9 @@ async function displayUserFollowing() {
         }
     }
 
-
+    if (selectedUserId == loggedUserId) {
+        addFollowEventsToButtons(userFollowing) 
+    }
 }
 
 function giveEventToTabsButtons() {
@@ -160,11 +164,4 @@ function updateTabButtonState(clickedButtonId) {
     getHTMLbyId("followers-btn").classList.remove("clicked")
     getHTMLbyId("following-btn").classList.remove("clicked")
     getHTMLbyId(clickedButtonId).classList.add("clicked")
-}
-
-
-
-async function fetchHTML(fileName) {
-    let result = await fetch(fileName)
-    return await result.text()
 }

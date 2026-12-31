@@ -1,4 +1,4 @@
-import { getUserByIdAPI } from "./API_service.js"
+import { getUserByIdAPI, followUserAPI, unfollowUserAPI } from "./API_service.js";
 
 export function getHTMLbyId(id) {
     return document.getElementById(id)
@@ -34,4 +34,53 @@ export function logout() {
     localStorage.removeItem("userId")
     localStorage.removeItem("userPassword")
     window.location.href = "login.html"
+}
+
+
+export async function followUser(user2Id) {
+    let followInfo = {
+        user1Id: localStorage.getItem("userId"),
+        user2Id: user2Id,
+    }
+
+    await followUserAPI(followInfo)
+}
+
+export async function unfollowUser(user2Id) {
+    let unfollowInfo = {
+        user1Id: localStorage.getItem("userId"),
+        user2Id: user2Id,
+    }
+
+    await unfollowUserAPI(unfollowInfo)
+}
+
+export function addFollowEventsToButtons(usersList) {
+    usersList.forEach(user => {
+        getHTMLbyId(`follow-btn-${user._id}`).addEventListener("click", async () => {
+            let button = getHTMLbyId(`follow-btn-${user._id}`)
+
+            if (button.classList.contains("clicked")) {
+                await unfollowUser(user._id)
+
+            } else {
+                await followUser(user._id)
+            }
+
+            updateFollowButton(user._id)
+        })
+    })
+}
+
+function updateFollowButton(user2Id) {
+    let button = getHTMLbyId(`follow-btn-${user2Id}`)
+
+    button.classList.toggle("clicked")
+
+    if (button.classList.contains("clicked")) {
+        button.innerText = "Following"
+
+    } else {
+        button.innerText = "Follow"
+    }
 }
