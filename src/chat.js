@@ -50,8 +50,6 @@ async function displayOpenedChats() {
         if (user.profilePhotoURL == "") {
             getHTMLbyId(`img-user-${user._id}`).src = "./images/img-placeholder.jpg"
 
-        } else {
-            getHTMLbyId(`img-user-${user._id}`).src = user.profilePhotoURL
         }
     });
 

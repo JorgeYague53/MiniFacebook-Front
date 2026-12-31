@@ -39,7 +39,7 @@ async function displaySearchedUsers(searchedUsers) {
             <div class="user">
                 <div class="user-info">
                     <div class="user-img-container">
-                        <img src="${user.profilePhotoURL}" alt="">
+                        <img id="img-user-${user._id}" src="${user.profilePhotoURL}" alt="">
                     </div>
                     <div class="user-text">
                         <p class="username">${user.username}</p>
@@ -49,15 +49,20 @@ async function displaySearchedUsers(searchedUsers) {
                  ${displayFollowButton(user, loggedUserfollowings)}
             </div>
         `
+        
+        if (user.profilePhotoURL == "") {
+            getHTMLbyId(`img-user-${user._id}`).src = "./images/img-placeholder.jpg"
+        }
+         
         });
+
+        
 
         addFollowEventsToButtons(searchedUsers)
     }
 }
 
 async function displayRecommendedUsers() {
-    
-
     let randomUsers = await getRandomUsersNotFollowedAPI(loggedUserId)
 
     randomUsers.forEach(user => {

@@ -50,7 +50,6 @@ async function displayLatestPosts() {
             </div>
         </div>
         `
-
         if (user.profilePhotoURL == "") {
             getHTMLbyId(`img-user-${user._id}`).src = "./images/img-placeholder.jpg"
         }
