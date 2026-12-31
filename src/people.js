@@ -22,7 +22,7 @@ async function searchUser() {
 
 async function displaySearchedUsers(searchedUsers) {
     let inputValue = getHTMLbyId("search-bar-input").value
-    let followings = await getUserFollowingsAPI(loggedUserId)    
+    let loggedUserfollowings = await getUserFollowingsAPI(loggedUserId)    
 
     if (inputValue == "") {
         getHTMLbyId("recommendations-section").style.display = "block"
@@ -46,7 +46,7 @@ async function displaySearchedUsers(searchedUsers) {
                         <p class="name">${user.name}</p>
                     </div>
                 </div>
-                 ${displayFollowButton(user, followings)}
+                 ${displayFollowButton(user, loggedUserfollowings)}
             </div>
         `
         });

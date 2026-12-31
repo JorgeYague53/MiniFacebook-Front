@@ -1,4 +1,4 @@
-import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg, logout, addFollowEventsToButtons } from "../app.js";
+import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg, logout, addFollowEventsToButtons, displayFollowButton } from "../app.js";
 import { getUserPostsAPI, getUserByIdAPI, getUserFollowersAPI, getUserFollowingsAPI } from "../API_service.js";
 
 let params = new URLSearchParams(window.location.search);
@@ -21,7 +21,7 @@ getHTMLbyId("logout-btn").addEventListener("click", logout)
 
 
 async function displayUserProfileInfo() {
-
+    let loggedUserfollowings = await getUserFollowingsAPI(loggedUserId)
     if (selectedUserInfo.profilePhotoURL == "") {
         getHTMLbyId("profile-img").src = "./images/img-placeholder.jpg"
 
@@ -44,7 +44,8 @@ async function displayUserProfileInfo() {
     }
 
     if (selectedUserId != loggedUserId) {
-        getHTMLbyId("user-profile-container").innerHTML += `<a class="button-primary-lg" id="follow-btn-${selectedUserId}">Follow</a>`
+        
+        getHTMLbyId("user-profile-container").innerHTML += `${displayFollowButton(selectedUserInfo, loggedUserfollowings)}`
         
         addFollowEventsToButtons([selectedUserInfo])
     }
