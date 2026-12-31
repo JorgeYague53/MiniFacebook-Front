@@ -1,5 +1,7 @@
-import { searchUserAPI, getRandomUsersNotFollowedAPI } from "../API_service.js";
-import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg, logout, addFollowEventsToButtons } from "../app.js";
+import { searchUserAPI, getRandomUsersNotFollowedAPI, getUserFollowingsAPI } from "../API_service.js";
+import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg, logout, addFollowEventsToButtons, displayFollowButton } from "../app.js";
+
+let loggedUserId = localStorage.getItem("userId")
 
 displayLoggedUserImg()
 giveUserIconActions()
@@ -18,8 +20,9 @@ async function searchUser() {
     displaySearchedUsers(searchedUsers)
 }
 
-function displaySearchedUsers(searchedUsers) {
+async function displaySearchedUsers(searchedUsers) {
     let inputValue = getHTMLbyId("search-bar-input").value
+    let followings = await getUserFollowingsAPI(loggedUserId)    
 
     if (inputValue == "") {
         getHTMLbyId("recommendations-section").style.display = "block"
@@ -43,7 +46,7 @@ function displaySearchedUsers(searchedUsers) {
                         <p class="name">${user.name}</p>
                     </div>
                 </div>
-                <a class="button-primary-md follow-btn" id="follow-btn-${user._id}">Follow</a>
+                 ${displayFollowButton(user, followings)}
             </div>
         `
         });
@@ -53,12 +56,9 @@ function displaySearchedUsers(searchedUsers) {
 }
 
 async function displayRecommendedUsers() {
-    let loggedUserId = localStorage.getItem("userId")
-    console.log(loggedUserId);
+    
 
     let randomUsers = await getRandomUsersNotFollowedAPI(loggedUserId)
-    console.log(randomUsers);
-
 
     randomUsers.forEach(user => {
         getHTMLbyId("section-content").innerHTML += `

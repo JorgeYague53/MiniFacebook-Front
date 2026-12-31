@@ -36,7 +36,6 @@ export function logout() {
     window.location.href = "login.html"
 }
 
-
 export async function followUser(user2Id) {
     let followInfo = {
         user1Id: localStorage.getItem("userId"),
@@ -83,4 +82,15 @@ function updateFollowButton(user2Id) {
     } else {
         button.innerText = "Follow"
     }
+}
+
+export function displayFollowButton(user, followings) {
+    let isFollowing = followings.some(following => following._id == user._id)
+
+    return `
+        <a class="button-primary-md follow-btn ${isFollowing ? "clicked" : ""}" 
+           id="follow-btn-${user._id}">
+            ${isFollowing ? "Following" : "Follow"}
+        </a>
+    `
 }
