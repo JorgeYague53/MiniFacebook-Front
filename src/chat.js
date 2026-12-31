@@ -48,7 +48,7 @@ async function displayOpenedChats() {
         </div>
     `
         if (user.profilePhotoURL == "") {
-            getHTMLbyId(`img-user-${user._id}`).src = "./images/img-placeholder.jpg"
+            getHTMLbyId(`img-user-${user._id}`).src = "./images/img-placeholder.svg"
 
         }
     });
@@ -74,7 +74,7 @@ async function openChat(user) {
     getHTMLbyId("name").innerText = currentUser.name
 
     if (currentUser.profilePhotoURL == "") {
-        getHTMLbyId("user-chat-img").src = "./images/img-placeholder.jpg"
+        getHTMLbyId("user-chat-img").src = "./images/img-placeholder.svg"
 
     } else {
         getHTMLbyId("user-chat-img").src = currentUser.profilePhotoURL

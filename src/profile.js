@@ -23,7 +23,7 @@ getHTMLbyId("logout-btn").addEventListener("click", logout)
 async function displayUserProfileInfo() {
     let loggedUserfollowings = await getUserFollowingsAPI(loggedUserId)
     if (selectedUserInfo.profilePhotoURL == "") {
-        getHTMLbyId("profile-img").src = "./images/img-placeholder.jpg"
+        getHTMLbyId("profile-img").src = "./images/img-placeholder.svg"
 
     } else {
         getHTMLbyId("profile-img").src = selectedUserInfo.profilePhotoURL
@@ -75,7 +75,7 @@ async function displayUserPosts() {
         `
 
         if (selectedUserInfo.profilePhotoURL == "") {
-            getHTMLbyId(`img-user-${selectedUserInfo._id}`).src = "./images/img-placeholder.jpg"
+            getHTMLbyId(`img-user-${selectedUserInfo._id}`).src = "./images/img-placeholder.svg"
 
         } else {
             getHTMLbyId(`img-user-${selectedUserInfo._id}`).src = selectedUserInfo.profilePhotoURL
@@ -106,7 +106,7 @@ async function displayUserFollowers() {
         `
 
         if (follower.profilePhotoURL == "") {
-            getHTMLbyId(`img-user-${follower._id}`).src = "./images/img-placeholder.jpg"
+            getHTMLbyId(`img-user-${follower._id}`).src = "./images/img-placeholder.svg"
 
         } else {
             getHTMLbyId(`img-user-${follower._id}`).src = follower.profilePhotoURL
@@ -140,7 +140,7 @@ async function displayUserFollowing() {
         `
 
         if (following.profilePhotoURL == "") {
-            getHTMLbyId(`img-user-${following._id}`).src = "./images/img-placeholder.jpg"
+            getHTMLbyId(`img-user-${following._id}`).src = "./images/img-placeholder.svg"
 
         } else {
             getHTMLbyId(`img-user-${following._id}`).src = following.profilePhotoURL
