@@ -119,8 +119,6 @@ async function displayUserFollowing() {
     updateTabButtonState("following-btn")
 
     let userFollowing = await getUserFollowingsAPI(selectedUserId)
-    console.log(userFollowing);
-
 
     for (const following of userFollowing) {
 

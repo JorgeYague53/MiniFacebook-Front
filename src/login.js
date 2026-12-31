@@ -9,7 +9,7 @@ async function login() {
         loginIdentifier: getHTMLbyId("login-input").value,
         password: getHTMLbyId("password-input").value
     })
-console.log(loginResult)
+
     if (loginResult.success) {
         localStorage.setItem("userId", loginResult.user._id)
         localStorage.setItem("userPassword", getHTMLbyId("password-input").value)
