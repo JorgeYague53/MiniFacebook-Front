@@ -114,13 +114,12 @@ main {
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-regular);
     color: var(--color-green-semilight);
-    text-align: left;
 }
 
 .username {
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-semibold);
-    text-align: left;
+    color: var(--color-green-dark);
 }
 
 .user-card .user-img-container {

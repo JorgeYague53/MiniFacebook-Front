@@ -91,7 +91,7 @@ main {
 
 .date,
 .username {
-    color: var(--color-green-medium);
+    color: var(--color-green-semilight);
 }
 
 #messages-section {

@@ -149,4 +149,5 @@ main {
 .follower .username {
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-semibold);
+    color: var(--color-green-dark);
 }

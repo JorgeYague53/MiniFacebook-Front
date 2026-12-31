@@ -137,14 +137,14 @@ textarea:focus{
 }
 
 .name {
-    font-weight: var(--font-weight-semibold);
     font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
 }
 
 .username {
+    font-size: var(--font-size-xs);
     font-weight: var(--font-weight-regular);
-    font-size: var(--font-size-xxs);
-
+    color: var(--color-green-semilight);
 }
 
 /* Qué unidad utilizar según el elemento

@@ -69,7 +69,7 @@ async function displayRecommendedUsers() {
                 </div>
 
                 <div class="user-text">
-                    <p class="username">@${user.username}</p>
+                    <p class="username">${user.username}</p>
                     <p class="name">${user.name}</p>
                 </div>
             </div>
