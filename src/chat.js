@@ -82,7 +82,6 @@ async function openChat(user) {
         getHTMLbyId("user-chat-img").src = currentUser.profilePhotoURL
     }
 
-
     displayMessages()
     addEventToSendMessageBtn(user)
 }
@@ -91,8 +90,12 @@ function addEventToSendMessageBtn(user) {
     getHTMLbyId("send-message-btn").addEventListener("click", () => {
         sendMessage(user._id)
     })
-    window.addEventListener("keypress", (e) => {
-        if (e.key == "Enter") sendMessage(user._id)
+
+    getHTMLbyId("message-input").addEventListener("keydown", (e) => {
+        if (e.key == "Enter" && !e.shiftKey) {
+            e.preventDefault()
+            sendMessage(user._id)
+        }
     })
 }
 
