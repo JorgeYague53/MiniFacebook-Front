@@ -25,12 +25,12 @@ export async function displayLoggedUserImg() {
     if (loggedUserInfo.profilePhotoURL == "") {
         getHTMLbyId("logged-user-img").src = "./images/img-placeholder.svg"
 
-    }  else {
+    } else {
         getHTMLbyId("logged-user-img").src = loggedUserInfo.profilePhotoURL
     }
 }
 
-export function logout() {    
+export function logout() {
     localStorage.removeItem("userId")
     localStorage.removeItem("userPassword")
     window.location.href = "login.html"
@@ -85,7 +85,9 @@ function updateFollowButton(user2Id) {
 }
 
 export function displayFollowButton(user, followings) {
+    if (user._id == localStorage.getItem("userId")) return ""
     let isFollowing = followings.some(following => following._id == user._id)
+
 
     return `
         <a class="button-primary-md follow-btn ${isFollowing ? "clicked" : ""}" 
