@@ -56,6 +56,15 @@ async function displayUserPosts() {
     updateTabButtonState("posts-btn")
     let postsFromDB = await getUserPostsAPI(selectedUserInfo._id)
 
+    if (postsFromDB.length == 0) {
+        getHTMLbyId("profile-content-container").innerHTML = `
+        <div id="no-content">
+            <p>It's a little quiet here... No posts yet!</p>
+        </div>
+        `
+        getHTMLbyId("scrollbar").style.display = "none"
+    }
+
     postsFromDB.forEach((post) => {
         getHTMLbyId("profile-content-container").innerHTML += `
         <div class="post">
@@ -89,6 +98,15 @@ async function displayUserFollowers() {
 
     let userFollowers = await getUserFollowersAPI(selectedUserId)
 
+    if (userFollowers.length == 0) {
+        getHTMLbyId("profile-content-container").innerHTML = `
+        <div id="no-content">
+            <p>This space is waiting for its first follower!</p>
+        </div>
+        `
+        getHTMLbyId("scrollbar").style.display = "none"
+    }
+
     for (const follower of userFollowers) {
 
         getHTMLbyId("profile-content-container").innerHTML += `
@@ -119,6 +137,15 @@ async function displayUserFollowing() {
     updateTabButtonState("following-btn")
 
     let userFollowing = await getUserFollowingsAPI(selectedUserId)
+
+    if (userFollowing.length == 0) {
+        getHTMLbyId("profile-content-container").innerHTML = `
+        <div id="no-content">
+            <p>No one's here... for now!</p>
+        </div>
+        `
+        getHTMLbyId("scrollbar").style.display = "none"
+    }
 
     for (const following of userFollowing) {
 

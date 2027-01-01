@@ -38,11 +38,10 @@ async function displaySearchedUsers(searchedUsers) {
 
         if (searchedUsers.length == 0) { 
             getHTMLbyId("search-results-list").innerHTML = `
-            <div id="user-not-found">
+            <div id="no-content">
                 <p>Nope! This user doesn't exist (at least not here)</p>
             </div>
             `
-            getHTMLbyId("scrollbar").style.display = "none"
             getHTMLbyId("scrollbar").style.display = "none"
         }
 

@@ -148,6 +148,10 @@ textarea:focus{
     color: var(--color-green-semilight);
 }
 
+#no-content {
+    text-align: center;
+}
+
 /* Qué unidad utilizar según el elemento
 rem:  Tamaños de fuente, márgenes, paddings y gaps
 px:	Bordes, sombras y detalles muy precisos

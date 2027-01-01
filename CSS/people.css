@@ -135,7 +135,6 @@ main {
     height: 120px;
 }
 
-#user-not-found {
-    text-align: center;
-    padding: var(--spacing-xl);
+#no-content {
+    padding: var(--spacing-3xl);
 }
