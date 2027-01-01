@@ -152,3 +152,7 @@ main {
     font-weight: var(--font-weight-semibold);
     color: var(--color-green-dark);
 }
+
+.follower:last-child {
+    border-bottom: none;
+}
