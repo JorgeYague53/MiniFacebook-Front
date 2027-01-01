@@ -130,21 +130,16 @@
     border-radius: var(--border-radius-soft);
     font-size: var(--font-size-xl);
     width: max-content;
+    
 }
 
 .button-secondary-lg:hover {
     background-color: var(--color-green-dark);
-}
-
-.button-secondary-lg:hover a {
     color: var(--color-bg-light);
 }
 
 .button-secondary-lg.clicked {
     background-color: var(--color-pink-medium);
-}
-
-.button-secondary-lg.clicked a{
     color: var(--color-bg-light);
 }
 
@@ -161,16 +156,10 @@
 
 .button-secondary-md:hover {
     background-color: var(--color-green-dark);
-}
-
-.button-secondary-md:hover a {
     color: var(--color-bg-light);
 }
 
 .button-secondary-md.clicked {
     background-color: var(--color-pink-medium);
-}
-
-.button-secondary-md.clicked a{
     color: var(--color-bg-light);
 }
