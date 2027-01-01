@@ -4,33 +4,36 @@ import { getHTMLbyId, alreadyLogged } from "../app.js";
 alreadyLogged()
 addEventToSignupButton()
 
-async function signup () {
-    
-         let password= getHTMLbyId("password").value
-         let confirmpassword= getHTMLbyId("confirmpassword").value
+async function signup() {
+  let password = getHTMLbyId("password").value
+  let confirmPassword = getHTMLbyId("confirm-password").value
 
-              if (password !== confirmpassword) {
-                alert ("Las contraseñas no coinciden")
-            } else {            
-              let signupResult= await newUserAPI ({
-                name: getHTMLbyId("name").value,
-              username: getHTMLbyId("username").value,
-              email: getHTMLbyId("email").value,
-              password: password,
-              profilePhotoURL: ""
-                        
-          })
+  if (password !== confirmPassword) {
+    alert("Passwords do not match")
+    return
 
-          if (signupResult.acknowledged=== true) {
-            alert ("Usuario registrado correctamente")
-            window.location.href="login.html"
-            } else {
-                alert("El registro no se ha podido ejecutar")
-             }  
-            } 
+  }
 
-        }
+  let signupResult = await newUserAPI({
+    name: getHTMLbyId("name").value,
+    username: getHTMLbyId("username").value,
+    email: getHTMLbyId("email").value,
+    password: password
+  })
+
+  if (signupResult.acknowledged === true) {
+    alert("User registered successfully")
+    window.location.href = "login.html"
+
+  } else if (signupResult.message === "Username or email already exists"){
+    alert("Username or email already exists")
+
+  } else {
+     alert("Sign up failed")
+  }
+}
+
 
 function addEventToSignupButton() {
-    getHTMLbyId("signup-button").addEventListener("click", signup)
+  getHTMLbyId("signup-button").addEventListener("click", signup)
 }
