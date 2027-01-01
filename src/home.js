@@ -1,10 +1,16 @@
 import { getUserByIdAPI, getLatestPostsAPI, createPostAPI } from "../API_service.js";
 import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg, logout, checkLogged } from "../app.js";
 
+
+let postInput = getHTMLbyId("new-post-input")
+let postBtn = getHTMLbyId("new-post-btn")
+
+
 checkLogged()
 displayLoggedUserImg()
 giveUserIconActions()
 setDynamicProfileUrl()
+changeButtonState()
 addEventToPostBtn()
 displayLatestPosts()
 
@@ -13,24 +19,32 @@ getHTMLbyId("logout-btn").addEventListener("click", logout)
 
 
 function addEventToPostBtn() {
-    getHTMLbyId("new-post-btn").addEventListener("click", createPost)
+     postBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        if (postBtn.classList.contains("disabled")) {
+            return;
+        }
+
+        createPost();
+    });
 }
 
 async function createPost() {
-    let inputValue = getHTMLbyId("new-post-input").value
 
     let newPost = {
         ownerId: localStorage.getItem("userId"),
         postDate: Date.now(),
         content: {
-            text: inputValue
+            text: postInput.value.trim()
         }
     }
 
-    if (inputValue != " " && inputValue != "") {
-        await createPostAPI(newPost)
-        await displayLatestPosts()
-    }
+    await createPostAPI(newPost)
+    await displayLatestPosts()
+
+    postInput.value = ""
+    postInput.dispatchEvent(new Event("input"));
 }
 
 async function displayLatestPosts() {
@@ -59,4 +73,13 @@ async function displayLatestPosts() {
             getHTMLbyId(`img-user-${user._id}`).src = "./images/img-placeholder.svg"
         }
     })
+}
+
+function changeButtonState() {
+    const updateButton = () => {
+        postBtn.classList.toggle("disabled", postInput.value.trim() === "");
+    };
+
+    postInput.addEventListener("input", updateButton);
+    updateButton();
 }

@@ -61,6 +61,7 @@
     --shadow-soft-green: 0px 0px 4px 0 var(--color-green-dark);
     --shadow-hard-pink: 0 5px 0 0 var(--color-pink-dark);
     --shadow-hard-green: 0 5px 0 0 var(--color-green-dark);
+    --shadow-hard-disabled: 0 5px 0 0 var(--color-green-semilight);
     --shadow-none: none;
 
     /* Transitions */

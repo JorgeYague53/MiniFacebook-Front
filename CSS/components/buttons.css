@@ -37,6 +37,18 @@
     box-shadow: var(--shadow-hard-pink);
 }
 
+.disabled {
+    color: var(--color-green-semilight);
+    border-color: var(--color-green-semilight);
+    box-shadow: var(--shadow-hard-disabled);
+}
+
+.disabled:hover {
+    cursor: not-allowed;
+    transform: translateY(0);
+    box-shadow: var(--shadow-hard-disabled);
+}
+
 
 /* Button Primary M */
 
