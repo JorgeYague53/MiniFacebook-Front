@@ -87,6 +87,8 @@ main {
 #search-results-container {
     display: none;
     gap: var(--spacing-3xl);
+    flex: 1;
+    min-height: 0;
 }
 
 #search-results-list {
@@ -95,6 +97,13 @@ main {
     border-radius: var(--border-radius-medium);
     padding: 0 var(--spacing-xl);
     width: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    
+}
+
+#search-results-list::-webkit-scrollbar {
+    display: none;
 }
 
 .user {
