@@ -1,6 +1,7 @@
 import { getUserByIdAPI, getLatestPostsAPI, createPostAPI } from "../API_service.js";
-import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg, logout } from "../app.js";
+import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg, logout, checkLogged } from "../app.js";
 
+checkLogged()
 displayLoggedUserImg()
 giveUserIconActions()
 setDynamicProfileUrl()

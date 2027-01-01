@@ -96,3 +96,15 @@ export function displayFollowButton(user, followings) {
         </a>
     `
 }
+
+export function checkLogged() {
+    if (!localStorage.getItem("userId")) {
+        window.location.href = "login.html"
+    }
+}
+
+export function alreadyLogged() {
+    if (localStorage.getItem("userId")) {
+        window.location.href = "index.html"
+    }
+}

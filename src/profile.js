@@ -1,4 +1,4 @@
-import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg, logout, addFollowEventsToButtons, displayFollowButton } from "../app.js";
+import { getHTMLbyId, giveUserIconActions, setDynamicProfileUrl, displayLoggedUserImg, logout, addFollowEventsToButtons, displayFollowButton, checkLogged } from "../app.js";
 import { getUserPostsAPI, getUserByIdAPI, getUserFollowersAPI, getUserFollowingsAPI } from "../API_service.js";
 
 let params = new URLSearchParams(window.location.search);
@@ -9,6 +9,7 @@ let selectedUserId = ""
 loggedUserId == profileUserId ? selectedUserId = loggedUserId : selectedUserId = profileUserId
 let selectedUserInfo = await getUserByIdAPI(selectedUserId)
 
+checkLogged()
 displayLoggedUserImg()
 giveUserIconActions()
 setDynamicProfileUrl()

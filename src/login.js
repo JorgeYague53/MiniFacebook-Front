@@ -1,6 +1,7 @@
 import { loginAPI } from "../API_service.js";
-import { getHTMLbyId } from "../app.js";
+import { getHTMLbyId, alreadyLogged } from "../app.js";
 
+alreadyLogged()
 addEventToLoginButton()
 
 async function login() {

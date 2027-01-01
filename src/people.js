@@ -1,8 +1,9 @@
 import { searchUserAPI, getRandomUsersNotFollowedAPI, getUserFollowingsAPI } from "../API_service.js";
-import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg, logout, addFollowEventsToButtons, displayFollowButton } from "../app.js";
+import { giveUserIconActions, getHTMLbyId, setDynamicProfileUrl, displayLoggedUserImg, logout, addFollowEventsToButtons, displayFollowButton, checkLogged } from "../app.js";
 
 let loggedUserId = localStorage.getItem("userId")
 
+checkLogged()
 displayLoggedUserImg()
 giveUserIconActions()
 setDynamicProfileUrl()
