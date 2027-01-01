@@ -17,20 +17,24 @@ function addEventToPostBtn() {
 }
 
 async function createPost() {
+    let inputValue = getHTMLbyId("new-post-input").value
+
     let newPost = {
         ownerId: localStorage.getItem("userId"),
         postDate: Date.now(),
         content: {
-            text: getHTMLbyId("new-post-input").value
+            text: inputValue
         }
     }
 
-    await createPostAPI(newPost)
-    await displayLatestPosts()
+    if (inputValue != " " && inputValue != "") {
+        await createPostAPI(newPost)
+        await displayLatestPosts()
+    }
 }
 
 async function displayLatestPosts() {
-    let latestPostsList = await getLatestPostsAPI()    
+    let latestPostsList = await getLatestPostsAPI()
     getHTMLbyId("posts-container").innerHTML = ""
     latestPostsList.forEach(async post => {
         let user = await getUserByIdAPI(post.ownerId)
