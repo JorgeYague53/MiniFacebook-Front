@@ -84,13 +84,13 @@ function updateFollowButton(user2Id) {
     }
 }
 
-export function displayFollowButton(user, followings) {
+export function displayFollowButton(user, followings, buttonClass) {
     if (user._id == localStorage.getItem("userId")) return ""
     let isFollowing = followings.some(following => following._id == user._id)
 
 
     return `
-        <a class="button-primary-md follow-btn ${isFollowing ? "clicked" : ""}" 
+        <a class="${buttonClass} follow-btn ${isFollowing ? "clicked" : ""}" 
            id="follow-btn-${user._id}">
             ${isFollowing ? "Following" : "Follow"}
         </a>

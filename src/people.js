@@ -58,7 +58,7 @@ async function displaySearchedUsers(searchedUsers) {
                         <p class="name">${user.name}</p>
                     </div>
                 </a>
-                 ${displayFollowButton(user, loggedUserfollowings)}
+                 ${displayFollowButton(user, loggedUserfollowings, "button-primary-md")}
             </div>
         `
         

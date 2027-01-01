@@ -23,6 +23,7 @@ getHTMLbyId("logout-btn").addEventListener("click", logout)
 
 async function displayUserProfileInfo() {
     let loggedUserfollowings = await getUserFollowingsAPI(loggedUserId)
+
     if (selectedUserInfo.profilePhotoURL == "") {
         getHTMLbyId("profile-img").src = "./images/img-placeholder.svg"
 
@@ -46,7 +47,7 @@ async function displayUserProfileInfo() {
 
     if (selectedUserId != loggedUserId) {
         
-        getHTMLbyId("user-profile-container").innerHTML += `${displayFollowButton(selectedUserInfo, loggedUserfollowings)}`
+        getHTMLbyId("user-profile-container").innerHTML += `${displayFollowButton(selectedUserInfo, loggedUserfollowings, "button-primary-lg")}`
         
         addFollowEventsToButtons([selectedUserInfo])
     }
