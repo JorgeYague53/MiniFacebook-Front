@@ -79,7 +79,7 @@ async function displayRecommendedUsers() {
         <div class="user-card">
             <a href="profile.html?id=${user._id}" class="user-card-info">
                 <div class="user-img-container">
-                    <img src="${user.profilePhotoURL}" alt="">
+                    <img id="img-user-${user._id}" src="${user.profilePhotoURL}" alt="">
                 </div>
 
                 <div class="user-text">
@@ -90,6 +90,9 @@ async function displayRecommendedUsers() {
             <a class="button-primary-md card-btn" id="follow-btn-${user._id}">Follow</a>
         </div>
         `
+        if (user.profilePhotoURL == "") {
+            getHTMLbyId(`img-user-${user._id}`).src = "./images/img-placeholder.svg"
+        }
     })
 
     addFollowEventsToButtons(randomUsers)
