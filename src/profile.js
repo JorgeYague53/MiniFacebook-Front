@@ -71,7 +71,7 @@ async function displayUserPosts() {
         <div class="post">
             <div class="user-info">
                 <div class="user-img-container">
-                    <img id="img-user-${selectedUserInfo._id}" src="${selectedUserInfo.profilePhotoURL}" alt="">
+                    <img class="img-user-${selectedUserInfo._id}" src="${selectedUserInfo.profilePhotoURL}" alt="">
                 </div>
                 <div class="user-text">
                     <p class="name">${selectedUserInfo.name}</p>
@@ -85,8 +85,10 @@ async function displayUserPosts() {
         `
 
         if (selectedUserInfo.profilePhotoURL == "") {
-            getHTMLbyId(`img-user-${selectedUserInfo._id}`).src = "./images/img-placeholder.svg"
-
+            let imgs = document.querySelectorAll(`.img-user-${selectedUserInfo._id}`)
+            imgs.forEach(img => {
+                img.src = "./images/img-placeholder.svg"
+            })
         } else {
             getHTMLbyId(`img-user-${selectedUserInfo._id}`).src = selectedUserInfo.profilePhotoURL
         }

@@ -19,7 +19,7 @@ getHTMLbyId("logout-btn").addEventListener("click", logout)
 
 
 function addEventToPostBtn() {
-     postBtn.addEventListener("click", (event) => {
+    postBtn.addEventListener("click", (event) => {
         event.preventDefault();
 
         if (postBtn.classList.contains("disabled")) {
@@ -57,7 +57,7 @@ async function displayLatestPosts() {
         <div class="post">
             <a href="profile.html?id=${user._id}" class="user-info">
                 <div class="user-img-container">
-                    <img id="img-user-${user._id}" src="${user.profilePhotoURL}" alt="">
+                    <img class="img-user-${user._id}" src="${user.profilePhotoURL}" alt="">
                 </div>
                 <div class="user-text">
                     <p class="name">${user.name}</p>
@@ -69,8 +69,12 @@ async function displayLatestPosts() {
             </div>
         </div>
         `
+
         if (user.profilePhotoURL == "") {
-            getHTMLbyId(`img-user-${user._id}`).src = "./images/img-placeholder.svg"
+            let imgs = document.querySelectorAll(`.img-user-${user._id}`)
+            imgs.forEach(img => {
+                img.src = "./images/img-placeholder.svg"
+            })
         }
     })
 }
