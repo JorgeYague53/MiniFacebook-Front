@@ -37,7 +37,7 @@ async function displaySearchedUsers(searchedUsers) {
         searchedUsers.forEach(user => {
             getHTMLbyId("search-results-list").innerHTML += `
             <div class="user">
-                <div class="user-info">
+                <a href="profile.html?id=${user._id}" class="user-info">
                     <div class="user-img-container">
                         <img id="img-user-${user._id}" src="${user.profilePhotoURL}" alt="">
                     </div>
@@ -45,7 +45,7 @@ async function displaySearchedUsers(searchedUsers) {
                         <p class="username">${user.username}</p>
                         <p class="name">${user.name}</p>
                     </div>
-                </div>
+                </a>
                  ${displayFollowButton(user, loggedUserfollowings)}
             </div>
         `
@@ -55,8 +55,6 @@ async function displaySearchedUsers(searchedUsers) {
         }
 
         });
-
-        
 
         addFollowEventsToButtons(searchedUsers)
     }
@@ -68,7 +66,7 @@ async function displayRecommendedUsers() {
     randomUsers.forEach(user => {
         getHTMLbyId("section-content").innerHTML += `
         <div class="user-card">
-            <div class="user-card-info">
+            <a href="profile.html?id=${user._id}" class="user-card-info">
                 <div class="user-img-container">
                     <img src="${user.profilePhotoURL}" alt="">
                 </div>
@@ -77,7 +75,7 @@ async function displayRecommendedUsers() {
                     <p class="username">${user.username}</p>
                     <p class="name">${user.name}</p>
                 </div>
-            </div>
+            </a>
             <a class="button-primary-md card-btn" id="follow-btn-${user._id}">Follow</a>
         </div>
         `

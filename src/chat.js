@@ -72,6 +72,7 @@ async function openChat(user) {
     let messagesHTML = await fetch("messages-section.html")
     getHTMLbyId("chat-section").innerHTML = await messagesHTML.text()
     getHTMLbyId("name").innerText = currentUser.name
+    getHTMLbyId("user-info").href = `profile.html?id=${currentUser._id}`
 
     if (currentUser.profilePhotoURL == "") {
         getHTMLbyId("user-chat-img").src = "./images/img-placeholder.svg"

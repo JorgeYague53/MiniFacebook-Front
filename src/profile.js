@@ -93,7 +93,7 @@ async function displayUserFollowers() {
 
         getHTMLbyId("profile-content-container").innerHTML += `
             <div class="follower">
-                <div class="user-info">
+                <a href="profile.html?id=${follower._id}" class="user-info">
                     <div class="user-img-container">
                         <img id="img-user-${follower._id}" src="${follower.profilePhotoURL}" alt="">
                     </div>
@@ -101,7 +101,7 @@ async function displayUserFollowers() {
                         <p class="username">${follower.username}</p>
                         <p class="name">${follower.name}</p>
                     </div>
-                </div>
+                </a>
             </div>
         `
 
@@ -124,7 +124,7 @@ async function displayUserFollowing() {
 
         getHTMLbyId("profile-content-container").innerHTML += `
             <div class="follower">
-                <div class="user-info">
+                <a href="profile.html?id=${following._id}" class="user-info">
                     <div class="user-img-container">
                         <img id="img-user-${following._id}" src="${following.profilePhotoURL}" alt="">
                     </div>
@@ -132,7 +132,7 @@ async function displayUserFollowing() {
                         <p class="username">${following.username}</p>
                         <p class="name">${following.name}</p>
                     </div>
-                </div>
+                </a>
                 ${selectedUserId == loggedUserId ? `
                 <a class="button-primary-md clicked follow-btn" id="follow-btn-${following._id}">Following</a>
             ` : ""}

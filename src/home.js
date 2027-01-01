@@ -36,15 +36,15 @@ async function displayLatestPosts() {
 
         getHTMLbyId("posts-container").innerHTML += `
         <div class="post">
-            <div class="user-info">
-                <a href="profile.html?id=${user._id}" class="user-img-container">
+            <a href="profile.html?id=${user._id}" class="user-info">
+                <div class="user-img-container">
                     <img id="img-user-${user._id}" src="${user.profilePhotoURL}" alt="">
-                </a>
+                </div>
                 <div class="user-text">
                     <p class="name">${user.name}</p>
                     <p class="username">@${user.username}</p>
                 </div>
-            </div>
+            </a>
             <div class="post-content">
                 <p>${post.content.text}</p>
             </div>
