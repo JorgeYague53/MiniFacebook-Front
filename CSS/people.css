@@ -87,7 +87,6 @@ main {
 #search-results-container {
     display: none;
     gap: var(--spacing-3xl);
-    flex: 1;
     min-height: 0;
 }
 
@@ -134,4 +133,9 @@ main {
 .user-card .user-img-container {
     width: 120px;
     height: 120px;
+}
+
+#user-not-found {
+    text-align: center;
+    padding: var(--spacing-xl);
 }

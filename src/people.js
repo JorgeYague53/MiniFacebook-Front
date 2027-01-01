@@ -24,6 +24,8 @@ async function displaySearchedUsers(searchedUsers) {
     let inputValue = getHTMLbyId("search-bar-input").value
     let loggedUserfollowings = await getUserFollowingsAPI(loggedUserId)    
 
+    getHTMLbyId("scrollbar").style.display = "flex"
+
     if (inputValue == "") {
         getHTMLbyId("recommendations-section").style.display = "block"
         getHTMLbyId("search-results-container").style.display = "none"
@@ -33,6 +35,16 @@ async function displaySearchedUsers(searchedUsers) {
         getHTMLbyId("recommendations-section").style.display = "none"
         getHTMLbyId("search-results-container").style.display = "flex"
         getHTMLbyId("search-results-list").innerHTML = ""
+
+        if (searchedUsers.length == 0) { 
+            getHTMLbyId("search-results-list").innerHTML = `
+            <div id="user-not-found">
+                <p>Nope! This user doesn't exist (at least not here)</p>
+            </div>
+            `
+            getHTMLbyId("scrollbar").style.display = "none"
+            getHTMLbyId("scrollbar").style.display = "none"
+        }
 
         searchedUsers.forEach(user => {
             getHTMLbyId("search-results-list").innerHTML += `
